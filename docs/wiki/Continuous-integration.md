@@ -1,6 +1,6 @@
 Written against the unreleased `main` branch.
 
-`.github/workflows/ci.yml` defines the plugin's remote checks. **The workflow is disabled while the repository is private**, so none of the jobs below runs. [Checks in this private repository](Making-a-plugin-private.md) covers how the checks run instead.
+`.github/workflows/ci.yml` defines the plugin's remote checks. It runs on every pull request, on every push to `main`, and by hand. [Making a plugin private](Making-a-plugin-private.md) covers what would change if the repository stopped being public.
 
 ## The jobs
 
@@ -21,7 +21,7 @@ The setup action (`.github/actions/setup/action.yml`) installs the integration s
 
 ## Required checks
 
-No ruleset on `main` requires a check. A required check that no job reports would leave every pull request waiting.
+The organization rules on `main` require a pull request and block deletion and force pushes. They require no status check. Requiring `CI`, `Attribution footer` and `Closing keywords` is a change to the repository's settings, to make after each has passed on `main` or on a pull request.
 
 ## Background
 

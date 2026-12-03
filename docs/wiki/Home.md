@@ -10,7 +10,7 @@ This wiki holds the long-form documentation: the task guides, the reference and 
 
 - [Adding a runtime folder](Adding-a-runtime-folder.md): put a new folder in the download and keep the keep-list check passing.
 - [Cutting a release](Cutting-a-release.md): raise the version, publish a release, and get the upload ZIP.
-- [Making a plugin private](Making-a-plugin-private.md): why remote CI is off, and how the checks run instead.
+- [Making a plugin private](Making-a-plugin-private.md): what to change if the repository is made private.
 
 ## Troubleshooting
 
@@ -18,7 +18,7 @@ This wiki holds the long-form documentation: the task guides, the reference and 
 
 ## Reference
 
-- [Continuous integration](Continuous-integration.md): the jobs in `ci.yml` and the shared chain it calls, switched off while the repository is private.
+- [Continuous integration](Continuous-integration.md): the jobs in `ci.yml` and the shared chain it calls, and the `CI` check.
 
 ## Project
 

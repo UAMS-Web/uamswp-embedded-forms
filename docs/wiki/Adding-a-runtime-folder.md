@@ -43,4 +43,4 @@ The first two lines exclude every top-level entry, dot-entries included. Each `-
 ## Reference
 
 - [Troubleshooting](Troubleshooting.md#fail-files-in-the-download-are-not-what-the-plugin-runs): what the check prints when the download holds something it should not.
-- [Continuous integration](Continuous-integration.md): the download-archive check the `checks` call defines.
+- [Continuous integration](Continuous-integration.md): the download-archive check the `checks` call runs on every pull request.

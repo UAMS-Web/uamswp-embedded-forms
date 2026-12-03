@@ -60,7 +60,7 @@ It boots WordPress through `wp-phpunit` and **drops and rebuilds every table in 
 
 ## Checks
 
-This repository is private, and its `CI` workflow is disabled in the repository's Actions settings, because private repositories pay for Actions minutes. No tests run on GitHub for a push or a pull request, so run the commands under [Develop](#develop) before merging. [Checks in this private repository](docs/wiki/Making-a-plugin-private.md) says what is switched off, what still runs and what comes next.
+This repository is public. Its `CI` workflow (`.github/workflows/ci.yml`) runs the shared chain from `UAMS-Web/uams-ci-workflows` on every pull request and on every push to `main`. `main` requires a pull request and requires no status check, so read the results before merging. [Continuous integration](docs/wiki/Continuous-integration.md) lists the jobs.
 
 ## Cut a release
 
@@ -68,7 +68,7 @@ This repository is private, and its `CI` workflow is disabled in the repository'
 
 ## The download keep-list
 
-`.gitattributes` excludes everything from a branch download and names back only what the plugin runs, and `composer check:archive` fails a change that ships anything else. [Adding a runtime folder](docs/wiki/Adding-a-runtime-folder.md) explains why and how to add a folder to it.
+`.gitattributes` excludes everything from a branch download and names back only what the plugin runs, and `composer check:archive` and CI fail a change that ships anything else. [Adding a runtime folder](docs/wiki/Adding-a-runtime-folder.md) explains why and how to add a folder to it.
 
 ## Credits
 
