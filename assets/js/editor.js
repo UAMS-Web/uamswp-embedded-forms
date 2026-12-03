@@ -84,7 +84,7 @@
 					label: __( 'Heading', 'uamswp-embedded-forms' ),
 					value: attributes.heading,
 					help: __(
-						'Also names the frame for screen readers.',
+						'Screen readers announce it before the form, even when it is hidden.',
 						'uamswp-embedded-forms'
 					),
 					onChange: function ( value ) {

@@ -52,6 +52,7 @@ it('adds the embedded flag and keeps the query string and fragment', function (s
     'query kept' => ['https://f.example.org/form?utm_source=web&utm_campaign=x', 'https://f.example.org/form?utm_source=web&utm_campaign=x&embedded'],
     'fragment kept' => ['https://f.example.org/form?a=1#top', 'https://f.example.org/form?a=1&embedded#top'],
     'already bare' => ['https://f.example.org/form?embedded', 'https://f.example.org/form?embedded'],
+    'already present, fragment kept' => ['https://f.example.org/form?embedded#top', 'https://f.example.org/form?embedded#top'],
     'already with a value' => ['https://f.example.org/form?embedded=1&a=2', 'https://f.example.org/form?embedded=1&a=2'],
     'trailing question mark' => ['https://f.example.org/form?', 'https://f.example.org/form?embedded'],
     'trailing ampersand' => ['https://f.example.org/form?a=1&', 'https://f.example.org/form?a=1&embedded'],

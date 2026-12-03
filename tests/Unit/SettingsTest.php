@@ -49,7 +49,7 @@ it('treats a stored value that is not a list as empty', function (): void {
 it('refuses to render the page without the capability', function (): void {
     when('is_multisite')->justReturn(true);
     Functions\expect('current_user_can')->once()->with('manage_network_options')->andReturn(false);
-    Functions\expect('wp_die')->once()->andReturnUsing(static function (): never {
+    Functions\expect('wp_die')->once()->with(Mockery::type('string'), 403)->andReturnUsing(static function (): never {
         throw new RuntimeException('wp_die');
     });
 
@@ -76,7 +76,7 @@ it('escapes the stored list where it prints it', function (): void {
 it('refuses to save without the capability and never reaches the nonce', function (): void {
     when('is_multisite')->justReturn(true);
     Functions\expect('current_user_can')->once()->andReturn(false);
-    Functions\expect('wp_die')->once()->andReturnUsing(static function (): never {
+    Functions\expect('wp_die')->once()->with(Mockery::type('string'), 403)->andReturnUsing(static function (): never {
         throw new RuntimeException('wp_die');
     });
     Functions\expect('check_admin_referer')->never();
@@ -175,3 +175,28 @@ it('shows the saved notice only after a save', function (bool $updated, bool $sh
     'after a save' => [true, true],
     'on a plain visit' => [false, false],
 ]);
+
+it('prints the form with its nonce, labels and submit button', function (): void {
+    when('is_multisite')->justReturn(true);
+    when('current_user_can')->justReturn(true);
+    when('get_admin_page_title')->justReturn('Title');
+    when('admin_url')->returnArg();
+    when('get_site_option')->justReturn([]);
+    Functions\expect('wp_nonce_field')->once()->with(Settings::ACTION, Settings::NONCE)->andReturnUsing(static function (): void {
+        echo '<input type="hidden" name="nonce-marker">';
+    });
+    Functions\expect('submit_button')->once()->andReturnUsing(static function (): void {
+        echo '<input type="submit" name="submit-marker">';
+    });
+
+    ob_start();
+    Settings::render_page();
+    $html = (string) ob_get_clean();
+
+    expect($html)
+        ->toContain('The Embedded Form block only embeds forms from these origins.')
+        ->toContain('>Allowed origins</label>')
+        ->toContain('name="nonce-marker"')
+        ->toContain('name="submit-marker"')
+        ->toContain('name="'.Settings::FIELD.'"');
+});

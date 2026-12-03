@@ -6,7 +6,9 @@ A WordPress plugin that embeds forms from allowed sites with a block. The frame 
 
 1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`. Only https is accepted. A form from any other origin does not render, and the editor says why.
 2. **Add the block.** Insert **Embedded Form** and paste the form's address.
-3. **Set the heading.** The heading also names the frame for screen readers. Choose its level (H2 to H6), and turn on **Hide the heading** to hide it on screen while screen readers still read it.
+3. **Set the heading.** Choose its level (H2 to H6), and turn on **Hide the heading** to hide it on screen while screen readers still read it.
+
+The frame's `title` starts as the heading (or "Embedded form" without one). iframe-resizer 5.5.9 then replaces it with the form page's own `<title>` once the form loads, even though the frame already has one, so the form page's title is what screen readers announce for the frame.
 
 The plugin adds `embedded` to the form's address and keeps the rest of its query string (tracking tags and the like) and its fragment. An address that already carries `embedded` is left alone.
 

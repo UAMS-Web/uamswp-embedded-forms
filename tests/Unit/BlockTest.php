@@ -103,3 +103,24 @@ it('escapes the heading', function (): void {
 
     expect($html)->not->toContain('<script>');
 });
+
+it('wraps the heading, the frame and the link in that order', function (): void {
+    $html = Block::render(['url' => 'https://forms.example.org/f', 'heading' => 'Form']);
+
+    expect($html)
+        ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"><h2 ')
+        ->toContain('</h2><iframe ')
+        ->toContain('</iframe><p class="uamswp-embedded-form__fallback">')
+        ->toEndWith('</p></div>');
+});
+
+it('starts with the frame when there is no heading', function (): void {
+    expect(Block::render(['url' => 'https://forms.example.org/f']))
+        ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"><iframe ');
+});
+
+it('treats a heading of only spaces as no heading', function (): void {
+    $html = Block::render(['url' => 'https://forms.example.org/f', 'heading' => '   ']);
+
+    expect($html)->not->toContain('<h2')->toContain('title="Embedded form"');
+});

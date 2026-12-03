@@ -30,17 +30,14 @@ final class Origins
     {
         $url = trim($url);
 
-        if ($url === '') {
-            return null;
-        }
-
         if (! str_contains($url, '://')) {
             $url = 'https://'.$url;
         }
 
         $parts = parse_url($url);
 
-        if (! is_array($parts) || ! isset($parts['scheme'], $parts['host'])) {
+        // parse_url() returns false for what it cannot parse, and isset() is false on false too.
+        if (! isset($parts['scheme'], $parts['host'])) {
             return null;
         }
 
@@ -87,7 +84,7 @@ final class Origins
      */
     public static function allowed_origin(string $url, array $allowed): ?string
     {
-        if (! str_contains(trim($url), '://')) {
+        if (! str_contains($url, '://')) {
             // A form URL must be absolute: a bare host is accepted only in the allowed list.
             return null;
         }

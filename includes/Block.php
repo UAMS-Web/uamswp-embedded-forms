@@ -85,10 +85,10 @@ final class Block
      */
     public static function render(array $attributes): string
     {
-        $url = isset($attributes['url']) && is_string($attributes['url']) ? trim($attributes['url']) : '';
-        $origin = Origins::allowed_origin($url, Settings::allowed_origins());
+        $url = $attributes['url'] ?? null;
+        $origin = is_string($url) ? Origins::allowed_origin($url, Settings::allowed_origins()) : null;
 
-        if ($origin === null) {
+        if ($origin === null || ! is_string($url)) {
             // Editors see why in the block editor; visitors see nothing.
             return '';
         }
@@ -102,11 +102,11 @@ final class Block
         $id = wp_unique_id('uamswp-embedded-form-');
         $title = $heading !== '' ? $heading : __('Embedded form', 'uamswp-embedded-forms');
 
-        $html = '';
+        $parts = [];
 
         if ($heading !== '') {
             $classes = 'uamswp-embedded-form__heading'.($hide_heading ? ' uamswp-embedded-form__heading--hidden sr-only' : '');
-            $html .= sprintf(
+            $parts[] = sprintf(
                 '<h%1$d id="%2$s-heading" class="%3$s">%4$s</h%1$d>',
                 $level,
                 esc_attr($id),
@@ -115,7 +115,7 @@ final class Block
             );
         }
 
-        $html .= sprintf(
+        $parts[] = sprintf(
             '<iframe id="%1$s" class="uamswp-embedded-form__frame" src="%2$s" title="%3$s" data-uamswp-embedded-form data-origin="%4$s"></iframe>',
             esc_attr($id),
             esc_url(Origins::embed_url($url)),
@@ -123,7 +123,7 @@ final class Block
             esc_attr($origin)
         );
 
-        $html .= sprintf(
+        $parts[] = sprintf(
             '<p class="uamswp-embedded-form__fallback"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
             esc_url($url),
             esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
@@ -132,7 +132,7 @@ final class Block
         return sprintf(
             '<div %1$s>%2$s</div>',
             get_block_wrapper_attributes(['class' => 'uamswp-embedded-form']),
-            $html
+            implode('', $parts)
         );
     }
 }
