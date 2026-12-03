@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 A GitHub release is published for each version of the plugin, and the release carries an upload ZIP for a site that installs by hand.
 

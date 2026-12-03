@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 Where each part of the plugin lives.
 
