@@ -34,6 +34,9 @@
         ".cursor/**",
         "node_modules/**",
         "vendor/**",
+        // The Integration suite's own Composer install and PHPStan's cache: both untracked, neither prose.
+        "tests/Integration/vendor/**",
+        ".phpstan/**",
         "public/build/**",
         "public/vendor/**",
         // Third-party libraries committed as shipped (iframe-resizer, minified); not this repository's prose.
