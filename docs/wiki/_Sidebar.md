@@ -9,6 +9,7 @@
 - [Adding a runtime folder](Adding-a-runtime-folder.md)
 - [Cutting a release](Cutting-a-release.md)
 - [Making a plugin private](Making-a-plugin-private.md)
+- [Running the integration suite](Running-the-integration-suite.md)
 
 **Troubleshooting**
 
@@ -16,6 +17,8 @@
 
 **Reference**
 
+- [The Embedded Form block](The-Embedded-Form-block.md)
+- [File layout](File-layout.md)
 - [Continuous integration](Continuous-integration.md)
 - [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme)
 

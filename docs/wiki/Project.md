@@ -1,3 +1,5 @@
+Written against the unreleased `main` branch.
+
 Where the plugin is developed, why it is the way it is, and how to report a problem.
 
 - [Report a problem](https://github.com/UAMS-Web/uamswp-embedded-forms/issues): an issue in the repository, with what happened and what you expected.
@@ -7,7 +9,7 @@ Where the plugin is developed, why it is the way it is, and how to report a prob
 
 ## Editing these pages
 
-The pages live in `docs/wiki/` and are published to this wiki by the **Publish wiki** workflow (`.github/workflows/publish-wiki.yml`), run by hand from the repository's Actions tab. Each run replaces the whole wiki with the folder, so a page edited in the browser is overwritten by the next run.
+The pages live in `docs/wiki/` and are published to this wiki by the **Publish wiki** workflow (`.github/workflows/publish-wiki.yml`), which runs on each published release and by hand from the repository's Actions tab. Each run replaces the whole wiki with the folder, so a page edited in the browser is overwritten by the next run.
 
 - Keep the folder flat: page names are unique across the wiki, and pages in a subfolder are not rewritten.
 - Link between pages with relative links that carry the extension (`[Troubleshooting](Troubleshooting.md)`); the publish turns them into wiki links.

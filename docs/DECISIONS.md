@@ -153,3 +153,13 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** An ACF block (matches `uams-2020`'s ACF Blocks, but adds the ACF Pro dependency). A per-site allowed list (each site would repeat the same approvals). Loading the script from the separate `iframe-resizer` folder in `wp-content/plugins` (not a plugin, not versioned with this one). A raw HTML block (no origin check, a global `iframe {}` rule, and one fixed `#myIframe` id per page).
 
 **Companion.** The first pull request in `UAMS-Web/uamswp-embedded-forms`.
+
+## 2026-12-03 README and wiki split, and when the wiki publishes (#21)
+
+**Decision.** The README holds the overview, requirements, installation, using the block and the development commands, and links to the wiki. Guides, reference and troubleshooting are pages in `docs/wiki/`. The wiki publishes on each published release and by hand. Before each tag, the "Written against" lines and the footer are set to that release.
+
+**Why.** Publishing on release makes the wiki describe what people install, and the `github-wiki` skill splits the two this way. The first publish is a manual run, since the repository has no release yet.
+
+**Rejected.** Publishing by hand only (the wiki drifts from the release with nothing to prompt a run). Publishing on every push to `main` (it shows text for unreleased behavior as if it were current). Keeping the reference in the README (search engines would index it there and do not index a wiki below 500 stars, but the README would carry the long-form material).
+
+**Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/21

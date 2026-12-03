@@ -2,7 +2,7 @@
 
 This repository is the UAMS Embedded Forms WordPress plugin, made from `UAMS-Web/wordpress-plugin-template`: one dynamic block (`uamswp/embedded-form`) that embeds a form from an allowed origin and sizes it with iframe-resizer.
 
-- Read `README.md` for the layout and commands, and `docs/DECISIONS.md` before changing a settled choice.
+- Read `README.md` for the commands, `docs/wiki/File-layout.md` for the layout, and `docs/DECISIONS.md` before changing a settled choice.
 - Everything the plugin runs is listed in the keep-list in `.gitattributes`. A new runtime folder needs its `-export-ignore` line, and `composer check:archive` must pass.
 - The unit suite (Pest) never loads WordPress. The integration suite (PHPUnit 9.6) has its own `composer.json` in `tests/Integration/` and drops its test database's tables on every run.
 
