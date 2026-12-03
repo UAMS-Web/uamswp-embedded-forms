@@ -75,6 +75,17 @@
 						setAttributes( { url: value } );
 					},
 					__nextHasNoMarginBottom: true,
+				} ),
+				el( components.CheckboxControl, {
+					label: __(
+						'Show the "Trouble with the form? Open it in a new tab." link',
+						'uamswp-embedded-forms'
+					),
+					checked: !! attributes.showFallbackLink,
+					onChange: function ( value ) {
+						setAttributes( { showFallbackLink: value } );
+					},
+					__nextHasNoMarginBottom: true,
 				} )
 			),
 			el(
@@ -84,7 +95,7 @@
 					label: __( 'Heading', 'uamswp-embedded-forms' ),
 					value: attributes.heading,
 					help: __(
-						'Screen readers announce it before the form, even when it is hidden.',
+						'Even if this heading is hidden, it is necessary for accessibility.',
 						'uamswp-embedded-forms'
 					),
 					onChange: function ( value ) {
@@ -104,8 +115,9 @@
 					__nextHasNoMarginBottom: true,
 				} ),
 				el( components.ToggleControl, {
-					label: __(
-						'Hide the heading (screen readers still read it)',
+					label: __( 'Hide the Module Heading?', 'uamswp-embedded-forms' ),
+					help: __(
+						'The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page.',
 						'uamswp-embedded-forms'
 					),
 					checked: !! attributes.hideHeading,

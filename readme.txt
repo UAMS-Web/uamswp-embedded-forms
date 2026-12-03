@@ -12,7 +12,7 @@ Embeds forms from allowed sites with a block, sized to the form by iframe-resize
 
 == Description ==
 
-The Embedded Form block takes a form's address, a heading and an option to hide the heading on screen while screen readers still read it. The plugin adds `embedded` to the form's address, keeps any other query string, and sizes the frame to the form with iframe-resizer.
+The Embedded Form block takes a form's address, a heading, an option to hide the heading on screen while screen readers still read it, and an option to show a link that opens the form in a new tab. The plugin adds `embedded` to the form's address, keeps any other query string, and sizes the frame to the form with iframe-resizer.
 
 A form shows only when its origin is on the allowed list under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site). The form's own site loads iframe-resizer's child script and allows the embedding site.
 

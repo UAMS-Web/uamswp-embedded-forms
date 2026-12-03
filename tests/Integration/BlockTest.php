@@ -44,7 +44,16 @@ final class BlockTest extends IntegrationTestCase
         $this->assertTrue(wp_script_is(Block::VIEW_HANDLE, 'enqueued'));
     }
 
-    public function test_a_form_from_another_origin_renders_nothing(): void
+    public function test_the_fallback_link_follows_the_registered_attribute(): void
+    {
+        $without = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f"} /-->');
+        $with = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f","showFallbackLink":true} /-->');
+
+        $this->assertStringNotContainsString('uamswp-embedded-form__fallback', $without);
+        $this->assertStringContainsString('uamswp-embedded-form__fallback', $with);
+    }
+
+        public function test_a_form_from_another_origin_renders_nothing(): void
     {
         $html = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://evil.example.org/form","heading":"X"} /-->');
 
