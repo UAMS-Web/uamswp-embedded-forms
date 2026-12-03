@@ -26,6 +26,10 @@
 		"hideHeading": {
 			"type": "boolean",
 			"default": false
+		},
+		"showFallbackLink": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

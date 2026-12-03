@@ -58,6 +58,7 @@ it('renders the heading, the frame and the fallback link', function (): void {
         'url' => 'https://forms.example.org/referral?utm_source=web',
         'heading' => 'Referral form',
         'headingLevel' => 3,
+        'showFallbackLink' => true,
     ]);
 
     expect($html)
@@ -65,8 +66,19 @@ it('renders the heading, the frame and the fallback link', function (): void {
         ->toContain('src="https://forms.example.org/referral?utm_source=web&embedded"')
         ->toContain('title="Referral form"')
         ->toContain('data-origin="https://forms.example.org"')
-        ->toContain('href="https://forms.example.org/referral?utm_source=web"');
+        ->toContain('href="https://forms.example.org/referral?utm_source=web"')
+        ->toContain('Trouble with the form? Open it in a new tab.');
 });
+
+it('leaves the fallback link out unless the block asks for it', function (array $attributes): void {
+    $html = Block::render(['url' => 'https://forms.example.org/f'] + $attributes);
+
+    expect($html)->not->toContain('uamswp-embedded-form__fallback');
+    expect($html)->not->toContain('Trouble with the form?');
+})->with([
+    'not set' => [[]],
+    'false' => [['showFallbackLink' => false]],
+]);
 
 it('hides the heading on screen but keeps it for screen readers', function (): void {
     $html = Block::render(['url' => 'https://forms.example.org/f', 'heading' => 'Form', 'hideHeading' => true]);
@@ -103,7 +115,7 @@ it('escapes the heading', function (): void {
 });
 
 it('wraps the heading, the frame and the link in that order', function (): void {
-    $html = Block::render(['url' => 'https://forms.example.org/f', 'heading' => 'Form']);
+    $html = Block::render(['url' => 'https://forms.example.org/f', 'heading' => 'Form', 'showFallbackLink' => true]);
 
     expect($html)
         ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"><h2 ')
@@ -112,9 +124,10 @@ it('wraps the heading, the frame and the link in that order', function (): void 
         ->toEndWith('</p></div>');
 });
 
-it('starts with the frame when there is no heading', function (): void {
+it('starts with the frame when there is no heading, and ends with it when there is no link', function (): void {
     expect(Block::render(['url' => 'https://forms.example.org/f']))
-        ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"><iframe ');
+        ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"><iframe ')
+        ->toEndWith('</iframe></div>');
 });
 
 it('treats a heading of only spaces as no heading', function (): void {

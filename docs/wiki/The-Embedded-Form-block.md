@@ -8,7 +8,11 @@ The allowed list holds one origin per line, such as `https://forms.example.org`.
 
 ## The heading
 
-The heading level runs from H2 to H6. **Hide the heading** hides it on screen while screen readers still read it.
+The heading level runs from H2 to H6. **Hide the Module Heading?** hides it on screen while screen readers and search engines still read it. The heading is needed for the page's hierarchy even when hidden, and a visible heading is the better choice in most cases.
+
+## The fallback link
+
+Since v0.2.0. With **Show the "Trouble with the form? Open it in a new tab." link** checked, that link prints under the form and opens the form's own address in a new tab. It is unchecked by default, and blocks saved under v0.1.0 take the default, so they no longer show the link.
 
 ## The frame's title
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T17:32:51+00:00\n"
+"POT-Creation-Date: 2026-12-03T21:58:10+00:00\n"
 "Project-Id-Version: UAMS Embedded Forms 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
 "X-Domain: uamswp-embedded-forms\n"
@@ -39,11 +39,11 @@ msgstr ""
 msgid "https://communications.uams.edu/web/"
 msgstr ""
 
-#: includes/Block.php:103
+#: includes/Block.php:107
 msgid "Embedded form"
 msgstr ""
 
-#: includes/Block.php:129
+#: includes/Block.php:134
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 
@@ -80,7 +80,7 @@ msgid "Form"
 msgstr ""
 
 #: assets/js/editor.js:67
-#: assets/js/editor.js:160
+#: assets/js/editor.js:172
 msgid "Form URL"
 msgstr ""
 
@@ -88,43 +88,51 @@ msgstr ""
 msgid "The plugin adds \"embedded\" to the address; any other query string (tracking tags and the like) is kept."
 msgstr ""
 
-#: assets/js/editor.js:82
-#: assets/js/editor.js:84
+#: assets/js/editor.js:80
+msgid "Show the \"Trouble with the form? Open it in a new tab.\" link"
+msgstr ""
+
+#: assets/js/editor.js:93
+#: assets/js/editor.js:95
 msgid "Heading"
 msgstr ""
 
-#: assets/js/editor.js:86
-msgid "Screen readers announce it before the form, even when it is hidden."
-msgstr ""
-
-#: assets/js/editor.js:96
-msgid "Heading level"
+#: assets/js/editor.js:97
+msgid "Even if this heading is hidden, it is necessary for accessibility."
 msgstr ""
 
 #: assets/js/editor.js:107
-msgid "Hide the heading (screen readers still read it)"
+msgid "Heading level"
 msgstr ""
 
-#: assets/js/editor.js:126
+#: assets/js/editor.js:118
+msgid "Hide the Module Heading?"
+msgstr ""
+
+#: assets/js/editor.js:119
+msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
+msgstr ""
+
+#: assets/js/editor.js:138
 msgid "Use a full https address for the form."
 msgstr ""
 
 #. translators: %s: the form's origin, such as https://forms.example.org
-#: assets/js/editor.js:137
+#: assets/js/editor.js:149
 #, js-format
 msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
 msgstr ""
 
-#: assets/js/editor.js:153
-#: assets/js/editor.js:178
+#: assets/js/editor.js:165
+#: assets/js/editor.js:190
 msgid "Embedded Form"
 msgstr ""
 
-#: assets/js/editor.js:154
+#: assets/js/editor.js:166
 msgid "Paste the form's address."
 msgstr ""
 
-#: assets/js/editor.js:180
+#: assets/js/editor.js:192
 msgid "The heading is hidden on the page and read by screen readers."
 msgstr ""
 

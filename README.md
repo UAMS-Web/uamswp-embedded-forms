@@ -18,7 +18,8 @@ The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the gui
 
 1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`.
 2. **Add the block.** Insert **Embedded Form** and paste the form's address.
-3. **Set the heading.** Choose its level, and turn on **Hide the heading** if it should not show on screen.
+3. **Set the heading.** Choose its level. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
+4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form. It is off by default.
 
 [The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes what the plugin does with the address, the heading and the frame.
 

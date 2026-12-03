@@ -82,7 +82,8 @@ final class Block
 
     /**
      * The block's markup, or nothing when its URL is missing or not from an
-     * allowed origin.
+     * allowed origin. The fallback link is printed only when the block asks
+     * for it.
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -126,11 +127,13 @@ final class Block
             esc_attr($origin)
         );
 
-        $parts[] = sprintf(
-            '<p class="uamswp-embedded-form__fallback"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
-            esc_url($url),
-            esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
-        );
+        if (! empty($attributes['showFallbackLink'])) {
+            $parts[] = sprintf(
+                '<p class="uamswp-embedded-form__fallback"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
+                esc_url($url),
+                esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
+            );
+        }
 
         return sprintf(
             '<div %1$s>%2$s</div>',
