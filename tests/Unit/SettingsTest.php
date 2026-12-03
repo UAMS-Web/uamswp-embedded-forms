@@ -149,6 +149,28 @@ it('saves an empty list when the field is missing', function (): void {
     expect(fn () => Settings::handle_save())->toThrow(RuntimeException::class, 'redirect');
 });
 
+it('saves an empty list when the field is not a string', function (): void {
+    when('is_multisite')->justReturn(true);
+    when('current_user_can')->justReturn(true);
+    when('wp_unslash')->returnArg();
+    when('network_admin_url')->returnArg();
+    when('add_query_arg')->justReturn('settings.php?page=uamswp-embedded-forms');
+    Functions\expect('check_admin_referer')->once();
+    Functions\expect('sanitize_textarea_field')->never();
+    Functions\expect('update_site_option')->once()->with(Settings::OPTION, []);
+    Functions\expect('wp_safe_redirect')->once()->andReturnUsing(static function (): never {
+        throw new RuntimeException('redirect');
+    });
+
+    $_POST[Settings::FIELD] = ['https://a.example.org'];
+
+    try {
+        expect(fn () => Settings::handle_save())->toThrow(RuntimeException::class, 'redirect');
+    } finally {
+        unset($_POST[Settings::FIELD]);
+    }
+});
+
 it('shows the saved notice only after a save', function (bool $updated, bool $shown): void {
     when('is_multisite')->justReturn(true);
     when('current_user_can')->justReturn(true);

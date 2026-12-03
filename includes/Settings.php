@@ -141,7 +141,9 @@ final class Settings
         check_admin_referer(self::ACTION, self::NONCE);
 
         // The nonce was verified by check_admin_referer() above; Origins::parse_list() keeps only well-formed https origins.
-        $submitted = isset($_POST[self::FIELD]) ? sanitize_textarea_field(wp_unslash($_POST[self::FIELD])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $posted = isset($_POST[self::FIELD]) ? wp_unslash($_POST[self::FIELD]) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line, once known to be a string.
+        // A field posted as an array is not a list anyone typed, so it saves as empty.
+        $submitted = is_string($posted) ? sanitize_textarea_field($posted) : '';
 
         update_site_option(self::OPTION, Origins::parse_list($submitted));
 
