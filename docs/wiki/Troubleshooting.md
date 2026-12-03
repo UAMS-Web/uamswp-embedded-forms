@@ -48,7 +48,7 @@ finds. Point WP_TESTS_DB_NAME at a database you can afford to lose.
 
 ## FAIL: files in the download are not what the plugin runs
 
-`composer check:archive` ends with:
+`composer check:archive`, or the download-archive check in CI, ends with:
 
 ```text
 FAIL: <n> of <m> file(s) in the download are not what the plugin runs; add a keep-list to .gitattributes (see the keep-the-download-to-what-runs rule)
