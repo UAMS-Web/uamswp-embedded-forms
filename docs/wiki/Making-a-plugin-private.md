@@ -1,17 +1,29 @@
 Written against the unreleased `main` branch.
 
-A plugin made from the template is public by default, where GitHub Actions minutes are free. A plugin that must be private runs the same checks on a developer's machine instead, because private repositories pay for Actions minutes.
+This repository is private. Private repositories pay for Actions minutes, so its checks run on a developer's machine and not in GitHub Actions.
 
-**In a plugin made from this template:** a public plugin can delete this page with every link to it: `grep -rn Making-a-plugin-private docs/wiki README.md` lists them. A private plugin keeps it as the record of the switch.
+## What is switched off, and what still runs
 
-## Steps
+| Workflow | State |
+| --- | --- |
+| `ci.yml` | The file is in the repository, and the workflow is disabled in the Actions settings. It starts no run. |
+| `pr-body-checks.yml`, `assign-author.yml` | Skipped, because the organization variable `RUN_REMOTE_CI` is `false` for private repositories. |
+| `release.yml`, `publish-wiki.yml` | Enabled. A published release or a manual run uses Actions minutes. |
+| Dependabot updates | Enabled. |
 
-1. Make the repository private.
-2. Delete `.github/workflows/ci.yml`.
-3. Run the same checks with the shared local CI runner: the `local-ci` skill and its `local-ci.json` template, which the shared sync delivers once the plugin is onboarded.
-4. Keep `.github/workflows/release.yml`. It runs only when a release is published.
+No ruleset requires a check on `main`.
+
+## Run the checks
+
+Run the commands under [Develop (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#develop) before merging. The shared local CI runner (the `local-ci` skill) runs them as one chain once the shared sync delivers it.
+
+## Turn remote CI back on
+
+```bash
+gh api -X PUT repos/UAMS-Web/uamswp-embedded-forms/actions/workflows/ci.yml/enable
+```
 
 ## Reference
 
-- [Continuous integration](Continuous-integration.md): the jobs `ci.yml` runs, which the local runner replaces.
+- [Continuous integration](Continuous-integration.md): the jobs `ci.yml` defines.
 - [Cutting a release](Cutting-a-release.md): what `release.yml` does.

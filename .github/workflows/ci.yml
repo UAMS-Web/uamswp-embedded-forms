@@ -1,11 +1,11 @@
 name: CI
 
-# The checks every plugin made from this template starts with. Public plugins run them
-# in Actions; a private plugin runs the shared local CI runner instead (see the README).
+# The plugin's remote checks. The repository is private, so this workflow is disabled in its
+# Actions settings and starts no run (docs/wiki/Making-a-plugin-private.md).
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
-# `checks` job. One definition serves every UAMS-Web repository, so a plugin made from this
-# template does not carry a copy that drifts. The call switches on the three jobs only a
+# `checks` job. One definition serves every UAMS-Web repository, so no repository carries a
+# copy that drifts. The call switches on the three jobs only a
 # plugin runs (`floor-lint`, `download-archive`, `phpcs`), asks for the Windows and macOS legs
 # with `linux-only: false`, keeps the chain's default of mutation testing, and runs the plugin's
 # unit suite as `composer test:unit`. The chain's own header lists every input and its default.

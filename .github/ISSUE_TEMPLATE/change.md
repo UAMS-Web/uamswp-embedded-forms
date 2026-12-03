@@ -1,6 +1,6 @@
 ---
 name: Change
-about: Propose a change to the template
+about: Propose a change to the plugin
 labels: development
 ---
 
