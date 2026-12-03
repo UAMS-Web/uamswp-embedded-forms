@@ -106,10 +106,13 @@ final class Settings
         }
 
         $origins = implode("\n", self::allowed_origins());
+
+        // Read only to show the saved notice after the redirect; nothing is changed, so no nonce applies.
+        $saved = isset($_GET['updated']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         ?>
         <div class="wrap">
             <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
-            <?php if (isset($_GET['updated'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only ?>
+            <?php if ($saved) { ?>
                 <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Settings saved.', 'uamswp-embedded-forms'); ?></p></div>
             <?php } ?>
             <p><?php esc_html_e('The Embedded Form block only embeds forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped.', 'uamswp-embedded-forms'); ?></p>
