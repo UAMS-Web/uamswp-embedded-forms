@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Plugin Name:       UAMS Plugin Template
- * Plugin URI:        https://github.com/UAMS-Web/wordpress-plugin-template
- * Description:       The starting point for a UAMS-Web WordPress plugin. Replace this description with the plugin's own.
+ * Plugin Name:       UAMS Embedded Forms
+ * Plugin URI:        https://github.com/UAMS-Web/uamswp-embedded-forms
+ * Description:       Embeds forms from allowed sites with a block, sized to the form by iframe-resizer.
  * Version:           0.1.0
  * Requires at least: 6.8
  * Requires PHP:      8.2
@@ -11,11 +11,11 @@
  * Author URI:        https://communications.uams.edu/web/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       uams-plugin-template
+ * Text Domain:       uamswp-embedded-forms
  * Domain Path:       /languages
  * Update URI:        false
  *
- * UAMS Plugin Template
+ * UAMS Embedded Forms
  * Copyright (C) 2026 University of Arkansas for Medical Sciences
  *
  * This program is free software: you can redistribute it and/or modify it under
@@ -35,7 +35,7 @@
 declare(strict_types=1);
 
 // Import the main class so the hook registrations and the boot call below name it without its namespace
-use UAMSWeb\PluginTemplate\Plugin;
+use UAMSWeb\EmbeddedForms\Plugin;
 
 // Stop when the file is requested directly, outside WordPress, so nothing below runs without its functions
 defined('ABSPATH') || exit;
@@ -51,7 +51,7 @@ if (version_compare(PHP_VERSION, '8.2', '<')) {
     // Tell administrators why the plugin is inactive, in place of a fatal error
     add_action('admin_notices', static function (): void {
         echo '<div class="notice notice-error"><p>'
-            .esc_html__('UAMS Plugin Template requires PHP 8.2 or newer and has not loaded.', 'uams-plugin-template')
+            .esc_html__('UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded.', 'uamswp-embedded-forms')
             .'</p></div>';
     });
 
@@ -60,10 +60,10 @@ if (version_compare(PHP_VERSION, '8.2', '<')) {
 }
 
 // Define the version constant. The header's Version is the only place the release number is written.
-define('UAMS_PLUGIN_TEMPLATE_VERSION', get_file_data(__FILE__, ['Version' => 'Version'])['Version']);
+define('UAMSWP_EMBEDDED_FORMS_VERSION', get_file_data(__FILE__, ['Version' => 'Version'])['Version']);
 
 // Define the file constant, so code outside this file can locate the plugin's main file
-define('UAMS_PLUGIN_TEMPLATE_FILE', __FILE__);
+define('UAMSWP_EMBEDDED_FORMS_FILE', __FILE__);
 
 // Require the autoloader, which loads the plugin's classes without depending on Composer's `vendor/` directory
 require_once __DIR__.'/includes/autoload.php';

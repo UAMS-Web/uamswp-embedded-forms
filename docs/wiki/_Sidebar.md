@@ -2,8 +2,7 @@
 
 **Getting started**
 
-- [Create a plugin from this template (README)](https://github.com/UAMS-Web/wordpress-plugin-template#create-a-plugin-from-this-template)
-- [Renaming the template](Renaming-the-template.md)
+- [Using the block (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-block)
 
 **Guides**
 
@@ -18,10 +17,9 @@
 **Reference**
 
 - [Continuous integration](Continuous-integration.md)
-- [The settings example](The-settings-example.md)
-- [README](https://github.com/UAMS-Web/wordpress-plugin-template#readme)
+- [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme)
 
 **Project**
 
 - [Project](Project.md)
-- [Report a problem](https://github.com/UAMS-Web/wordpress-plugin-template/issues)
+- [Report a problem](https://github.com/UAMS-Web/uamswp-embedded-forms/issues)

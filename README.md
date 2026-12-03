@@ -1,33 +1,36 @@
-# UAMS Plugin Template
+# UAMS Embedded Forms
 
-A GitHub template for a new UAMS-Web WordPress plugin. A plugin made from it passes the shared WordPress standard on its first commit: PHP 8.2 floor, Pest 5 unit suite, PHPUnit 9.6 integration suite against a real WordPress, Rector, PHPStan, Pint, WordPress security sniffs, and a download that holds only what the plugin runs.
+A WordPress plugin that embeds forms from allowed sites with a block. The frame is sized to the form by [iframe-resizer](https://iframe-resizer.com), so the page never shows a second scroll bar or a cut-off form. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
 
-This README covers what is in the template, creating a plugin from it, and the development commands. The rest of the documentation (renaming, task guides, reference and troubleshooting) is in the repository's wiki, published from [`docs/wiki/`](docs/wiki/Home.md).
+## Using the block
 
-## What is in it
+1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`. Only https is accepted. A form from any other origin does not render, and the editor says why.
+2. **Add the block.** Insert **Embedded Form** and paste the form's address.
+3. **Set the heading.** The heading also names the frame for screen readers. Choose its level (H2 to H6), and turn on **Hide the heading** to hide it on screen while screen readers still read it.
+
+The plugin adds `embedded` to the form's address and keeps the rest of its query string (tracking tags and the like) and its fragment. An address that already carries `embedded` is left alone.
+
+### What the form's site provides
+
+- iframe-resizer's child script (`@iframe-resizer/child`, version 5), loaded on the form's pages.
+- A `Content-Security-Policy: frame-ancestors` (or equivalent) that allows the embedding site.
+
+### How it fits together
 
 | Path | Purpose |
 | --- | --- |
-| `uams-plugin-template.php` | The main file: full plugin header, direct-access guard, PHP floor guard, GPL notice. |
-| `includes/` | Namespaced code (`UAMSWeb\PluginTemplate`) and a small autoloader, so a deployed branch needs no `vendor/`. `Settings` is a worked example of a capability check, a nonce, sanitized input and escaped output. |
-| `uninstall.php` | The one place data is removed. Multisite-aware. Activation and deactivation never delete data. |
-| `readme.txt` | WordPress.org-format readme. |
-| `languages/` | The `.pot` file. |
-| `tests/Unit/` | Pest 5 and Brain Monkey: no WordPress, no database. |
-| `tests/Integration/` | PHPUnit 9.6 on `wp-phpunit`, with its own `composer.json`. |
-| `scripts/` | `build-zip.mjs` (upload ZIP), `check-download-archive.mjs` (keep-list check), `lint-floor.php` (floor lint). |
-| `docs/DECISIONS.md` | The decision log. |
-| `docs/wiki/` | The wiki's pages, published by `.github/workflows/publish-wiki.yml`. |
+| `uamswp-embedded-forms.php` | The main file: plugin header, direct-access guard, PHP floor guard. |
+| `includes/Origins.php` | Pure URL handling: a URL's origin, the allowed list, adding `embedded`. |
+| `includes/Settings.php` | The allowed origins, a network option, and its screen. |
+| `includes/Block.php` | Registers the scripts and the block, and renders it on the server. |
+| `blocks/embedded-form/` | `block.json` and the block's front-end style. |
+| `assets/js/editor.js` | The editor UI, written against the `wp.*` globals with no build step. |
+| `assets/js/view.js` | Starts iframe-resizer on each frame, trusting only that frame's own origin. |
+| `assets/vendor/iframe-resizer/` | iframe-resizer's parent script, 5.5.9, and its license. |
+| `uninstall.php` | Deletes the allowed list and the version option. Multisite-aware. |
+| `tests/` | Pest unit suite and PHPUnit 9.6 integration suite. |
 
-## Create a plugin from this template
-
-1. On GitHub, choose **Use this template**, and name the new repository for the plugin. Make it public unless it must be private (see below).
-2. Rename the template's names, everywhere they appear: [Renaming the template](docs/wiki/Renaming-the-template.md) lists each name to find, what replaces it and where it appears, and the rules for choosing the plugin's namespace.
-3. Update the header's `Plugin URI` and `Description`, `readme.txt`, and this README. Delete the example `Settings` screen once the plugin has its own, keeping the pattern. Replace the placeholder under `## Credits` with the plugin's developers; the header's `Author` and `Author URI` stay as they are.
-   Keep the version constant read from the header (`get_file_data()` in the main file) so the release number is written once; `tests/Unit/PluginHeaderTest.php` ships with the template and holds the `Plugin URI` shape, the `Author` and `Author URI` values, a three-segment `Version`, and that single source. It finds the main file by its `Plugin Name:` header, so it needs no edit after the rename.
-4. Run `composer install` and `composer setup:integration`, then `composer test`, so the first commit is green.
-5. Onboard the plugin to the shared sync, which delivers the shared skills and rules (this template is not itself a sync target). The synced copy of the archive check can replace `scripts/check-download-archive.mjs`.
-6. Set the repository's visibility and checks (below), and require the `CI` check in a ruleset. `node .claude/skills/repository-settings/scripts/apply-repository-settings.mjs --profile plugin UAMS-Web/<repo>` prints the plan for the settings and the ruleset; add `--apply` once the owner has said yes.
+The scripts load only on pages that render the block. Each frame's `checkOrigin` is that form's own origin, never `false`.
 
 ## Develop
 
@@ -49,7 +52,7 @@ LINT_PHP=/path/to/php8.2 composer lint:floor   # parse shipped files on the floo
 
 It boots WordPress through `wp-phpunit` and **drops and rebuilds every table in its test database**.
 
-1. Create a database you can afford to lose: `mysql -u root -e 'CREATE DATABASE uams_plugin_template_tests'`.
+1. Create a database you can afford to lose: `mysql -u root -e 'CREATE DATABASE uamswp_embedded_forms_tests'`.
 2. Check the plugin out inside a WordPress install (`wp-content/plugins/<slug>`), or point `WP_TESTS_ABSPATH` at a core copy: `wp core download --path=/tmp/wordpress --version=7.0.8`.
 3. Run `composer test:integration`. Set `WP_MULTISITE=1` to run it as a multisite. `WP_TESTS_DB_NAME`, `WP_TESTS_DB_USER`, `WP_TESTS_DB_PASSWORD` and `WP_TESTS_DB_HOST` override the defaults. The bootstrap refuses to run against the install's own database.
 

@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace UAMSWeb\PluginTemplate;
+namespace UAMSWeb\EmbeddedForms;
 
 defined('ABSPATH') || exit;
 
@@ -18,8 +18,8 @@ final class Plugin
     public static function boot(): void
     {
         add_action('init', [self::class, 'load_textdomain']);
-        add_action('admin_menu', [Settings::class, 'register_page']);
-        add_action('admin_init', [Settings::class, 'register_setting']);
+        add_action('init', [Block::class, 'register']);
+        add_action(Settings::menu_hook(), [Settings::class, 'register_page']);
         add_action('admin_post_'.Settings::ACTION, [Settings::class, 'handle_save']);
     }
 
@@ -32,9 +32,9 @@ final class Plugin
     public static function load_textdomain(): void
     {
         load_plugin_textdomain(
-            'uams-plugin-template',
+            'uamswp-embedded-forms',
             false,
-            dirname(plugin_basename(UAMS_PLUGIN_TEMPLATE_FILE)).'/languages'
+            dirname(plugin_basename(UAMSWP_EMBEDDED_FORMS_FILE)).'/languages'
         );
     }
 
@@ -47,7 +47,7 @@ final class Plugin
      */
     public static function activate(): void
     {
-        add_option('uams_plugin_template_version', UAMS_PLUGIN_TEMPLATE_VERSION, '', false);
+        add_option('uamswp_embedded_forms_version', UAMSWP_EMBEDDED_FORMS_VERSION, '', false);
     }
 
     /**
@@ -55,6 +55,6 @@ final class Plugin
      */
     public static function deactivate(): void
     {
-        wp_clear_scheduled_hook('uams_plugin_template_cron');
+        // Nothing is scheduled, so there is nothing to clear.
     }
 }

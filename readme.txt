@@ -1,6 +1,6 @@
-=== UAMS Plugin Template ===
+=== UAMS Embedded Forms ===
 Contributors: uams
-Tags: template
+Tags: forms, iframe, embed, block
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.2
@@ -8,18 +8,25 @@ Stable tag: 0.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-The starting point for a UAMS-Web WordPress plugin.
+Embeds forms from allowed sites with a block, sized to the form by iframe-resizer.
 
 == Description ==
 
-A template that a new UAMS-Web WordPress plugin is created from. Replace this description with the plugin's own.
+The Embedded Form block takes a form's address, a heading and an option to hide the heading on screen while screen readers still read it. The plugin adds `embedded` to the form's address, keeps any other query string, and sizes the frame to the form with iframe-resizer.
+
+A form shows only when its origin is on the allowed list under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site). The form's own site loads iframe-resizer's child script and allows the embedding site.
 
 == Installation ==
 
 1. Deploy the plugin folder to `/wp-content/plugins/`, or upload the release ZIP on the Plugins screen.
 2. Activate the plugin on the Plugins screen. On a multisite network, activate it for the network or for a single site.
+3. Add each form's origin to the allowed list.
+
+== Credits ==
+
+Bundles iframe-resizer's parent script 5.5.9 (https://iframe-resizer.com), by David J. Bradshaw, under the GPL v3.
 
 == Changelog ==
 
 = 0.1.0 =
-* First version.
+* First version: the Embedded Form block and the network's allowed origins.

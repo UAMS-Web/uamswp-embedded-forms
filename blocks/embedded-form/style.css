@@ -1,0 +1,27 @@
+/* The Embedded Form block. Scoped to the block, so other iframes on the page keep their own styles. */
+
+.uamswp-embedded-form__frame {
+	display: block;
+	width: 100%;
+	/* The starting height, until iframe-resizer sets the form's own height. */
+	height: 100vh;
+	border: 0;
+}
+
+.uamswp-embedded-form__fallback {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+}
+
+/* Hidden on screen, still read by screen readers. Matches the theme's sr-only, for themes without it. */
+.uamswp-embedded-form__heading--hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

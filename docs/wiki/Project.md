@@ -1,11 +1,9 @@
-Where the template is developed, why it is the way it is, and how to report a problem.
+Where the plugin is developed, why it is the way it is, and how to report a problem.
 
-**In a plugin made from this template:** replace `UAMS-Web/wordpress-plugin-template` in these links with the plugin's repository.
-
-- [Report a problem](https://github.com/UAMS-Web/wordpress-plugin-template/issues): an issue in the repository, with what happened and what you expected.
-- [Contributing](https://github.com/UAMS-Web/wordpress-plugin-template/blob/main/CONTRIBUTING.md): the path from an issue to a merged pull request, and the checks to run first.
-- [Decision log](https://github.com/UAMS-Web/wordpress-plugin-template/blob/main/docs/DECISIONS.md): the decisions that have closed, with their reasons and the alternatives rejected. Read it before reopening a settled choice.
-- [Repository](https://github.com/UAMS-Web/wordpress-plugin-template): the code, and `docs/wiki/`, where these pages are edited.
+- [Report a problem](https://github.com/UAMS-Web/uamswp-embedded-forms/issues): an issue in the repository, with what happened and what you expected.
+- [Contributing](https://github.com/UAMS-Web/uamswp-embedded-forms/blob/main/CONTRIBUTING.md): the path from an issue to a merged pull request, and the checks to run first.
+- [Decision log](https://github.com/UAMS-Web/uamswp-embedded-forms/blob/main/docs/DECISIONS.md): the decisions that have closed, with their reasons and the alternatives rejected. Read it before reopening a settled choice.
+- [Repository](https://github.com/UAMS-Web/uamswp-embedded-forms): the code, and `docs/wiki/`, where these pages are edited.
 
 ## Editing these pages
 

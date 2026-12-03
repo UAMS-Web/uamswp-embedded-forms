@@ -36,6 +36,8 @@
         "vendor/**",
         "public/build/**",
         "public/vendor/**",
+        // Third-party libraries committed as shipped (iframe-resizer, minified); not this repository's prose.
+        "assets/vendor/**",
         "build/**",
         "dist/**",
         "storage/**",
