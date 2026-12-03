@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 Where the plugin is developed, why it is the way it is, and how to report a problem.
 

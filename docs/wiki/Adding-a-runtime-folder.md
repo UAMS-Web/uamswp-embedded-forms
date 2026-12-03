@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 The plugin needs a new folder at run time (`templates/`, for example), and it has to reach the sites that install the plugin.
 

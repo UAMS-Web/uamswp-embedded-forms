@@ -1,4 +1,4 @@
-Written against the unreleased `main` branch.
+Written against v0.1.0.
 
 UAMS Embedded Forms adds the Embedded Form block: a form from an allowed site, in a frame that iframe-resizer sizes to the form, with a heading that can be hidden on screen and still read by screen readers.
 
