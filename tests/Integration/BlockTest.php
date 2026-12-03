@@ -53,7 +53,7 @@ final class BlockTest extends IntegrationTestCase
         $this->assertStringContainsString('uamswp-embedded-form__fallback', $with);
     }
 
-        public function test_a_form_from_another_origin_renders_nothing(): void
+    public function test_a_form_from_another_origin_renders_nothing(): void
     {
         $html = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://evil.example.org/form","heading":"X"} /-->');
 
