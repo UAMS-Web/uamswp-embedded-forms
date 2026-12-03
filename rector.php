@@ -29,7 +29,6 @@ return RectorConfig::configure()
         deadCode: true,
         codeQuality: true,
         typeDeclarations: true,
-        earlyReturn: true,
     )
     // The supported floor, not the development PHP.
     ->withPhpVersion(PhpVersion::PHP_82)
