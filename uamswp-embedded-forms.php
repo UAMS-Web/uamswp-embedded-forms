@@ -4,7 +4,7 @@
  * Plugin Name:       UAMS Embedded Forms
  * Plugin URI:        https://github.com/UAMS-Web/uamswp-embedded-forms
  * Description:       Embeds forms from allowed sites with a block, sized to the form by iframe-resizer.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.8
  * Requires PHP:      8.2
  * Author:            UAMS Web Services

@@ -1,4 +1,4 @@
-Written against v0.1.0.
+Written against v0.2.0.
 
 Where each part of the plugin lives.
 

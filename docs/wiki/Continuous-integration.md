@@ -1,4 +1,4 @@
-Written against v0.1.0.
+Written against v0.2.0.
 
 `.github/workflows/ci.yml` defines the plugin's remote checks. It runs on every pull request, on every push to `main`, and by hand. [Making a plugin private](Making-a-plugin-private.md) covers what would change if the repository stopped being public.
 
