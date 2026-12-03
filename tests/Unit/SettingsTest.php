@@ -148,3 +148,30 @@ it('saves an empty list when the field is missing', function (): void {
 
     expect(fn () => Settings::handle_save())->toThrow(RuntimeException::class, 'redirect');
 });
+
+it('shows the saved notice only after a save', function (bool $updated, bool $shown): void {
+    when('is_multisite')->justReturn(true);
+    when('current_user_can')->justReturn(true);
+    when('get_admin_page_title')->justReturn('Title');
+    when('admin_url')->returnArg();
+    when('wp_nonce_field')->justReturn('');
+    when('submit_button')->justReturn('');
+    when('get_site_option')->justReturn([]);
+
+    if ($updated) {
+        $_GET['updated'] = '1';
+    }
+
+    try {
+        ob_start();
+        Settings::render_page();
+        $html = (string) ob_get_clean();
+    } finally {
+        unset($_GET['updated']);
+    }
+
+    expect(str_contains($html, 'Settings saved.'))->toBe($shown);
+})->with([
+    'after a save' => [true, true],
+    'on a plain visit' => [false, false],
+]);

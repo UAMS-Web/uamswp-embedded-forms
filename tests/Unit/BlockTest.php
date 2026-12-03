@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Brain\Monkey\Functions;
 use UAMSWeb\EmbeddedForms\Block;
 
 use function Brain\Monkey\Functions\stubEscapeFunctions;
@@ -21,6 +22,28 @@ beforeEach(function (): void {
     when('get_site_option')->justReturn(['https://forms.example.org']);
     when('wp_unique_id')->justReturn('uamswp-embedded-form-1');
     when('get_block_wrapper_attributes')->alias(static fn (array $extra): string => 'class="wp-block-uamswp-embedded-form '.$extra['class'].'"');
+});
+
+it('registers the three scripts and the block', function (): void {
+    if (! defined('UAMSWP_EMBEDDED_FORMS_FILE')) {
+        define('UAMSWP_EMBEDDED_FORMS_FILE', '/plugins/uamswp-embedded-forms/uamswp-embedded-forms.php');
+        define('UAMSWP_EMBEDDED_FORMS_VERSION', '0.1.0');
+    }
+
+    when('plugin_dir_url')->justReturn('https://example.org/plugins/uamswp-embedded-forms/');
+    when('wp_json_encode')->alias(static fn (mixed $value): string => (string) json_encode($value, JSON_UNESCAPED_SLASHES));
+
+    $base = 'https://example.org/plugins/uamswp-embedded-forms/';
+    $footer = ['in_footer' => true];
+
+    Functions\expect('wp_register_script')->once()->with(Block::RESIZER_HANDLE, $base.'assets/vendor/iframe-resizer/iframe-resizer.parent.js', [], Block::RESIZER_VERSION, $footer);
+    Functions\expect('wp_register_script')->once()->with(Block::VIEW_HANDLE, $base.'assets/js/view.js', [Block::RESIZER_HANDLE], UAMSWP_EMBEDDED_FORMS_VERSION, $footer);
+    Functions\expect('wp_register_script')->once()->with(Block::EDITOR_HANDLE, $base.'assets/js/editor.js', ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n'], UAMSWP_EMBEDDED_FORMS_VERSION, $footer);
+    Functions\expect('wp_add_inline_script')->once()->with(Block::EDITOR_HANDLE, 'window.uamswpEmbeddedForms = {"allowedOrigins":["https://forms.example.org"]};', 'before');
+    Functions\expect('wp_set_script_translations')->once()->with(Block::EDITOR_HANDLE, 'uamswp-embedded-forms', '/plugins/uamswp-embedded-forms/languages');
+    Functions\expect('register_block_type')->once()->with('/plugins/uamswp-embedded-forms/blocks/embedded-form', ['render_callback' => [Block::class, 'render']]);
+
+    Block::register();
 });
 
 it('renders nothing without a URL or for an origin not on the list', function (array $attributes): void {
