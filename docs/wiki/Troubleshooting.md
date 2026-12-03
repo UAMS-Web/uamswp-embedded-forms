@@ -2,14 +2,11 @@ Written against the unreleased `main` branch.
 
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
-**In a plugin made from this template:** the messages below name the template's placeholders (`uamswp-embedded-forms`, `UAMSWeb\EmbeddedForms`); after the rename they name the plugin's own. Add an entry for each problem the plugin's users meet.
-
 - [Refusing to run: the Integration suite's own Composer setup is not installed](#refusing-to-run-the-integration-suites-own-composer-setup-is-not-installed)
 - [Refusing to run: no WordPress at the path](#refusing-to-run-no-wordpress-at-the-path)
 - [Refusing to run: WP_TESTS_DB_NAME is the database the install uses](#refusing-to-run-wp_tests_db_name-is-the-database-the-install-uses)
 - [FAIL: files in the download are not what the plugin runs](#fail-files-in-the-download-are-not-what-the-plugin-runs)
 - [A file the plugin needs is missing after a WP Pusher install](#a-file-the-plugin-needs-is-missing-after-a-wp-pusher-install)
-- [Class not found after the rename](#class-not-found-after-the-rename)
 - [The plugin requires PHP 8.2 or newer and has not loaded](#the-plugin-requires-php-82-or-newer-and-has-not-loaded)
 - [No Version header in uamswp-embedded-forms.php](#no-version-header-in-uamswp-embedded-formsphp)
 - [Fixed](#fixed)
@@ -51,7 +48,7 @@ finds. Point WP_TESTS_DB_NAME at a database you can afford to lose.
 
 ## FAIL: files in the download are not what the plugin runs
 
-`composer check:archive`, or the download-archive check in CI, ends with:
+`composer check:archive` ends with:
 
 ```text
 FAIL: <n> of <m> file(s) in the download are not what the plugin runs; add a keep-list to .gitattributes (see the keep-the-download-to-what-runs rule)
@@ -70,14 +67,6 @@ The plugin works in development and fails on a site, and the site's copy of the 
 **Cause:** the folder is not in the keep-list, so `git archive` leaves it out of the branch download and the release ZIP. The download-archive check reports files that should not ship; it does not report a runtime file that is missing.
 
 **Fix:** add the folder's two `-export-ignore` lines, as [Adding a runtime folder](Adding-a-runtime-folder.md) describes.
-
-## Class not found after the rename
-
-Activating the plugin, or loading any page once it is active, fails with a fatal error such as `Uncaught Error: Class "UAMSWeb\Example\Plugin" not found`.
-
-**Cause:** the namespace was renamed in the classes and the main file, and not in the prefix string of `includes/autoload.php`, so the autoloader ignores every class.
-
-**Fix:** set the prefix in `includes/autoload.php` to the new namespace, and keep it in step with `autoload-dev` in `composer.json`.
 
 ## The plugin requires PHP 8.2 or newer and has not loaded
 

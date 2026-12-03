@@ -58,11 +58,9 @@ It boots WordPress through `wp-phpunit` and **drops and rebuilds every table in 
 2. Check the plugin out inside a WordPress install (`wp-content/plugins/<slug>`), or point `WP_TESTS_ABSPATH` at a core copy: `wp core download --path=/tmp/wordpress --version=7.0.8`.
 3. Run `composer test:integration`. Set `WP_MULTISITE=1` to run it as a multisite. `WP_TESTS_DB_NAME`, `WP_TESTS_DB_USER`, `WP_TESTS_DB_PASSWORD` and `WP_TESTS_DB_HOST` override the defaults. The bootstrap refuses to run against the install's own database.
 
-## Public by default, and the switch for a private plugin
+## Checks
 
-A plugin made from the template is **public** and runs its checks in GitHub Actions (`.github/workflows/ci.yml`), which calls the shared chain in `UAMS-Web/uams-ci-workflows`. [Continuous integration](docs/wiki/Continuous-integration.md) lists its jobs, the pins and the one check a ruleset requires.
-
-To make a plugin **private**, follow [Making a plugin private](docs/wiki/Making-a-plugin-private.md): the checks move to the shared local CI runner, because private repositories pay for Actions minutes.
+This repository is private, and its `CI` workflow is disabled in the repository's Actions settings, because private repositories pay for Actions minutes. No tests run on GitHub for a push or a pull request, so run the commands under [Develop](#develop) before merging. [Checks in this private repository](docs/wiki/Making-a-plugin-private.md) says what is switched off, what still runs and what comes next.
 
 ## Cut a release
 
@@ -70,7 +68,7 @@ To make a plugin **private**, follow [Making a plugin private](docs/wiki/Making-
 
 ## The download keep-list
 
-`.gitattributes` excludes everything from a branch download and names back only what the plugin runs, and `composer check:archive` and CI fail a change that ships anything else. [Adding a runtime folder](docs/wiki/Adding-a-runtime-folder.md) explains why and how to add a folder to it.
+`.gitattributes` excludes everything from a branch download and names back only what the plugin runs, and `composer check:archive` fails a change that ships anything else. [Adding a runtime folder](docs/wiki/Adding-a-runtime-folder.md) explains why and how to add a folder to it.
 
 ## Credits
 

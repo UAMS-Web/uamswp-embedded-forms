@@ -5,10 +5,8 @@ name: Publish wiki
 # browser is overwritten. The `github-wiki` skill (.claude/skills/github-wiki/SKILL.md) records
 # how the action behaves at the pinned commit.
 #
-# It runs by hand only. The template publishes no releases, so a release trigger would never
-# fire here; a plugin made from the template that publishes releases can add
-# `release: types: [published]` so its wiki describes what people install. It does not run on
-# pull requests, so it is not one of `main`'s required checks.
+# It runs by hand only. Adding `release: types: [published]` would publish with each release,
+# so the wiki describes what people install. It does not run on pull requests.
 
 on:
   workflow_dispatch:

@@ -1,6 +1,6 @@
 ---
 name: Bug
-about: Something in the template does not work
+about: Something in the plugin does not work
 labels: bug
 ---
 

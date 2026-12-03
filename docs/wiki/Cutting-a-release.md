@@ -1,6 +1,6 @@
 Written against the unreleased `main` branch.
 
-A plugin made from the template publishes a GitHub release for each version, and the release carries an upload ZIP for a site that installs by hand. The template itself publishes no releases.
+A GitHub release is published for each version of the plugin, and the release carries an upload ZIP for a site that installs by hand.
 
 ## Steps
 
