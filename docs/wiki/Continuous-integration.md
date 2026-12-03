@@ -10,7 +10,7 @@ Written against the unreleased `main` branch.
 | `legs` | The chain's `runner-legs.yml`, at the same tag | Fails when a job of the `checks` call did not run on the runners its classification names. |
 | `integration` | `composer test:integration`, single site and multisite | A plain job beside the call, because its MySQL service and WordPress download are not in the chain. It downloads WordPress 7.0.8, the version most sites run. |
 | `spell` | `npm ci`, then `npm run spell` | cspell over the repository with `cspell.json` and `project-words.txt`, as the shared `spell-check` skill sets it up. It refuses a run that checked fewer than 30 files. A flagged word is reworded first; a dictionary entry needs a stated reason. |
-| `CI` | Reads the results of `checks`, `legs`, `integration` and `spell` | The one check a ruleset would require from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
+| `CI` | Reads the results of `checks`, `legs`, `integration` and `spell` | The one check `main` requires from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
 
 The setup action (`.github/actions/setup/action.yml`) installs the integration suite's Composer dependencies by default, because the chain's PHPStan job needs them.
 
@@ -21,7 +21,7 @@ The setup action (`.github/actions/setup/action.yml`) installs the integration s
 
 ## Required checks
 
-The organization rules on `main` require a pull request and block deletion and force pushes. They require no status check. Requiring `CI`, `Attribution footer` and `Closing keywords` is a change to the repository's settings, to make after each has passed on `main` or on a pull request.
+The organization rules on `main` require a pull request, block deletion and force pushes, and require three checks to pass: `CI`, `Attribution footer` and `Closing keywords`. The repository's `required_checks` custom property (`ci-aggregate`, `pr-body`) is what applies them. Because only `CI` names this workflow, adding or renaming a job needs no ruleset edit. A required check that no workflow reports leaves every pull request waiting.
 
 ## Background
 
