@@ -16,6 +16,7 @@
 # the MySQL tool and the shell option the workflows run; `shivammathur` is the owner of the setup-php
 # action the setup action uses; `uamswp` is the prefix of UAMS-Web repository names.
 ABSPATH
+alignwide
 ampcode
 cntrl
 frontmatter
@@ -32,6 +33,7 @@ phpunit
 phpversion
 pipefail
 referer
+resizer
 shivammathur
 sprintf
 Statamic

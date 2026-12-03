@@ -15,12 +15,14 @@ declare(strict_types=1);
 defined('ABSPATH') || exit;
 
 spl_autoload_register(static function (string $class): void {
-    $prefix = 'UAMSWeb\\PluginTemplate\\';
+    $prefix = 'UAMSWeb\\EmbeddedForms\\';
 
     if (! str_starts_with($class, $prefix)) {
         return;
     }
 
+    // No class lives in a sub-namespace yet, so the separator swap has no case a test can observe.
+    // @pest-mutate-ignore: UnwrapStrReplace
     $file = __DIR__.'/'.str_replace('\\', '/', substr($class, strlen($prefix))).'.php';
 
     if (is_readable($file)) {

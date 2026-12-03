@@ -1,5 +1,5 @@
 {
-    "name": "uams-web/uams-plugin-template",
+    "name": "uams-web/uamswp-embedded-forms",
     "description": "The starting point for a UAMS-Web WordPress plugin.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
@@ -19,7 +19,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\PluginTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\EmbeddedForms\\Tests\\": "tests/"
         }
     },
     "config": {

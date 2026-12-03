@@ -11,41 +11,55 @@
 
 declare(strict_types=1);
 
-namespace UAMSWeb\PluginTemplate\Tests\Integration;
+namespace UAMSWeb\EmbeddedForms\Tests\Integration;
 
-use UAMSWeb\PluginTemplate\Plugin;
-use UAMSWeb\PluginTemplate\Settings;
-use UAMSWeb\PluginTemplate\Tests\Support\IntegrationTestCase;
+use UAMSWeb\EmbeddedForms\Plugin;
+use UAMSWeb\EmbeddedForms\Settings;
+use UAMSWeb\EmbeddedForms\Tests\Support\IntegrationTestCase;
 use WPDieException;
 
 final class SettingsTest extends IntegrationTestCase
 {
     public function test_registers_its_hooks(): void
     {
-        $this->assertNotFalse(has_action('admin_menu', [Settings::class, 'register_page']));
+        $this->assertNotFalse(has_action(Settings::menu_hook(), [Settings::class, 'register_page']));
         $this->assertNotFalse(has_action('admin_post_'.Settings::ACTION, [Settings::class, 'handle_save']));
     }
 
-    public function test_sanitizes_the_option_on_update(): void
+    public function test_the_list_is_one_network_option(): void
     {
-        Settings::register_setting();
+        update_site_option(Settings::OPTION, ['https://forms.example.org/x', 'http://no.example.org']);
 
-        update_option(Settings::OPTION, '<b>Hi</b>');
-
-        $this->assertSame('Hi', get_option(Settings::OPTION));
+        $this->assertSame(['https://forms.example.org'], Settings::allowed_origins());
     }
 
-    public function test_the_page_escapes_the_stored_greeting(): void
+    public function test_the_page_escapes_the_stored_list(): void
     {
-        $this->actingAs('administrator');
-        update_option(Settings::OPTION, 'a"b');
+        $this->actingAsManager();
+        update_site_option(Settings::OPTION, ['https://forms.example.org']);
 
         ob_start();
         Settings::render_page();
         $html = (string) ob_get_clean();
 
-        $this->assertStringContainsString('value="a&quot;b"', $html);
+        $this->assertStringContainsString('>https://forms.example.org</textarea>', $html);
         $this->assertStringContainsString(Settings::NONCE, $html);
+    }
+
+    public function test_a_site_administrator_cannot_view_the_page_on_a_network(): void
+    {
+        if (! is_multisite()) {
+            $this->markTestSkipped('A single site has no network role above the administrator.');
+        }
+
+        $this->actingAs('administrator');
+        add_filter('wp_die_handler', static fn (): callable => static function (): never {
+            throw new WPDieException('denied');
+        });
+
+        $this->expectException(WPDieException::class);
+
+        Settings::render_page();
     }
 
     public function test_a_subscriber_cannot_view_the_page(): void
@@ -62,32 +76,32 @@ final class SettingsTest extends IntegrationTestCase
 
     public function test_a_save_without_a_valid_nonce_is_refused(): void
     {
-        $this->actingAs('administrator');
+        $this->actingAsManager();
         add_filter('wp_die_handler', static fn (): callable => static function (): never {
             throw new WPDieException('bad nonce');
         });
-        $_POST['greeting'] = 'x';
+        $_POST[Settings::FIELD] = 'https://forms.example.org';
 
         $this->expectException(WPDieException::class);
 
         try {
             Settings::handle_save();
         } finally {
-            unset($_POST['greeting']);
+            unset($_POST[Settings::FIELD]);
         }
     }
 
     public function test_activation_records_the_version_and_uninstall_is_the_only_remover(): void
     {
-        delete_option('uams_plugin_template_version');
+        delete_option('uamswp_embedded_forms_version');
 
         Plugin::activate();
         Plugin::deactivate();
 
-        $this->assertSame(UAMS_PLUGIN_TEMPLATE_VERSION, get_option('uams_plugin_template_version'));
+        $this->assertSame(UAMSWP_EMBEDDED_FORMS_VERSION, get_option('uamswp_embedded_forms_version'));
     }
 
-    public function test_uninstall_removes_the_options_from_every_site(): void
+    public function test_uninstall_removes_the_options_from_every_site_and_the_network(): void
     {
         $siteIds = [get_current_blog_id()];
 
@@ -99,20 +113,22 @@ final class SettingsTest extends IntegrationTestCase
 
         foreach ($siteIds as $siteId) {
             $this->onSite($siteId, static function (): void {
-                update_option(Settings::OPTION, 'kept until uninstall');
-                update_option('uams_plugin_template_version', '0.1.0');
+                update_option('uamswp_embedded_forms_version', '0.1.0');
             });
         }
 
-        define('WP_UNINSTALL_PLUGIN', 'uams-plugin-template/uams-plugin-template.php');
+        update_site_option(Settings::OPTION, ['https://forms.example.org']);
+
+        define('WP_UNINSTALL_PLUGIN', 'uamswp-embedded-forms/uamswp-embedded-forms.php');
         require dirname(__DIR__, 2).'/uninstall.php';
 
         foreach ($siteIds as $siteId) {
             $this->onSite($siteId, function (): void {
-                $this->assertFalse(get_option(Settings::OPTION));
-                $this->assertFalse(get_option('uams_plugin_template_version'));
+                $this->assertFalse(get_option('uamswp_embedded_forms_version'));
             });
         }
+
+        $this->assertFalse(get_site_option(Settings::OPTION));
     }
 
     /**
@@ -132,6 +148,18 @@ final class SettingsTest extends IntegrationTestCase
             $callback();
         } finally {
             restore_current_blog();
+        }
+    }
+
+    /**
+     * Make the current user one who may change the list: a super admin on a network.
+     */
+    private function actingAsManager(): void
+    {
+        $this->actingAs('administrator');
+
+        if (is_multisite()) {
+            grant_super_admin(get_current_user_id());
         }
     }
 

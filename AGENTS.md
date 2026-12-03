@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is a GitHub template for UAMS-Web WordPress plugins. It is not a sync target: the sync delivers shared skills and rules to a plugin once that plugin is onboarded.
+This repository is the UAMS Embedded Forms WordPress plugin, made from `UAMS-Web/wordpress-plugin-template`: one dynamic block (`uamswp/embedded-form`) that embeds a form from an allowed origin and sizes it with iframe-resizer.
 
 - Read `README.md` for the layout and commands, and `docs/DECISIONS.md` before changing a settled choice.
 - Everything the plugin runs is listed in the keep-list in `.gitattributes`. A new runtime folder needs its `-export-ignore` line, and `composer check:archive` must pass.

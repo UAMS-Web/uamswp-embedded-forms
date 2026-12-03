@@ -1,18 +1,18 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: UAMS Plugin Template 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/UAMS-Web/wordpress-plugin-template/issues\n"
+"Project-Id-Version: UAMS Embedded Forms 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: uams-plugin-template\n"
+"X-Domain: uamswp-embedded-forms\n"
 
-#: uams-plugin-template.php
-msgid "UAMS Plugin Template requires PHP 8.2 or newer and has not loaded."
+#: uamswp-embedded-forms.php
+msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
 msgstr ""
 
 #: includes/Settings.php
-msgid "UAMS Plugin Template"
+msgid "UAMS Embedded Forms"
 msgstr ""
 
 #: includes/Settings.php

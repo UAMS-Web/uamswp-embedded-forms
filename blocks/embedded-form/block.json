@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "uamswp/embedded-form",
+	"version": "0.1.0",
+	"title": "Embedded Form",
+	"category": "embed",
+	"icon": "feedback",
+	"description": "Embed a form from an allowed site. The frame grows to fit the form.",
+	"keywords": ["form", "iframe", "embed", "referral"],
+	"textdomain": "uamswp-embedded-forms",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"headingLevel": {
+			"type": "integer",
+			"default": 2,
+			"enum": [2, 3, 4, 5, 6]
+		},
+		"hideHeading": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "uamswp-embedded-forms-editor",
+	"viewScript": "uamswp-embedded-forms-view",
+	"style": "file:./style.css"
+}
