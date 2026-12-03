@@ -1,4 +1,4 @@
-Written against v0.1.0.
+Written against v0.2.0.
 
 `composer test:integration` runs PHPUnit 9.6 against WordPress and a database. Run `composer install` and `composer setup:integration` first.
 

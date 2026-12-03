@@ -4,7 +4,7 @@ Tags: forms, iframe, embed, block
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -27,6 +27,10 @@ A form shows only when its origin is on the allowed list under Network Admin > S
 Bundles iframe-resizer's parent script 5.5.9 (https://iframe-resizer.com), by David J. Bradshaw, under the GPL v3.
 
 == Changelog ==
+
+= 0.2.0 =
+* The "Trouble with the form? Open it in a new tab." link is now an option on each block, off by default. Blocks saved under 0.1.0 no longer show it until the option is turned on.
+* New help text for the heading and the hide-heading toggle.
 
 = 0.1.0 =
 * First version: the Embedded Form block and the network's allowed origins.
