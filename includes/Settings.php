@@ -67,7 +67,7 @@ final class Settings
             return [];
         }
 
-        return Origins::parse_list(implode("\n", array_filter($stored, 'is_string')));
+        return Origins::parse_list(implode("\n", array_filter($stored, is_string(...))));
     }
 
     /**
