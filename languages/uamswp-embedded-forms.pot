@@ -1,28 +1,159 @@
+# Copyright (C) 2026 UAMS Web Services
+# This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T17:32:51+00:00\n"
 "Project-Id-Version: UAMS Embedded Forms 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "X-Domain: uamswp-embedded-forms\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: uamswp-embedded-forms.php
-msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
-msgstr ""
-
-#: includes/Settings.php
+#. Plugin Name of the plugin
+#: uamswp-embedded-forms.php:4
 msgid "UAMS Embedded Forms"
 msgstr ""
 
-#: includes/Settings.php
+#. Plugin URI of the plugin
+#: uamswp-embedded-forms.php:5
+msgid "https://github.com/UAMS-Web/uamswp-embedded-forms"
+msgstr ""
+
+#. Description of the plugin
+#: uamswp-embedded-forms.php:6
+msgid "Embeds forms from allowed sites with a block, sized to the form by iframe-resizer."
+msgstr ""
+
+#. Author of the plugin
+#: uamswp-embedded-forms.php:10
+msgid "UAMS Web Services"
+msgstr ""
+
+#. Author URI of the plugin
+#: uamswp-embedded-forms.php:11
+msgid "https://communications.uams.edu/web/"
+msgstr ""
+
+#: includes/Block.php:103
+msgid "Embedded form"
+msgstr ""
+
+#: includes/Block.php:129
+msgid "Trouble with the form? Open it in a new tab."
+msgstr ""
+
+#: includes/Settings.php:78
+msgid "Embedded Forms"
+msgstr ""
+
+#: includes/Settings.php:105
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: includes/Settings.php
-msgid "Greeting"
+#: includes/Settings.php:116
+msgid "Settings saved."
 msgstr ""
 
-#: includes/Settings.php
+#: includes/Settings.php:118
+msgid "The Embedded Form block only embeds forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped."
+msgstr ""
+
+#: includes/Settings.php:123
+msgid "Allowed origins"
+msgstr ""
+
+#: includes/Settings.php:138
 msgid "You do not have permission to do that."
+msgstr ""
+
+#: uamswp-embedded-forms.php:54
+msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
+msgstr ""
+
+#: assets/js/editor.js:65
+msgid "Form"
+msgstr ""
+
+#: assets/js/editor.js:67
+#: assets/js/editor.js:160
+msgid "Form URL"
+msgstr ""
+
+#: assets/js/editor.js:70
+msgid "The plugin adds \"embedded\" to the address; any other query string (tracking tags and the like) is kept."
+msgstr ""
+
+#: assets/js/editor.js:82
+#: assets/js/editor.js:84
+msgid "Heading"
+msgstr ""
+
+#: assets/js/editor.js:86
+msgid "Screen readers announce it before the form, even when it is hidden."
+msgstr ""
+
+#: assets/js/editor.js:96
+msgid "Heading level"
+msgstr ""
+
+#: assets/js/editor.js:107
+msgid "Hide the heading (screen readers still read it)"
+msgstr ""
+
+#: assets/js/editor.js:126
+msgid "Use a full https address for the form."
+msgstr ""
+
+#. translators: %s: the form's origin, such as https://forms.example.org
+#: assets/js/editor.js:137
+#, js-format
+msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
+msgstr ""
+
+#: assets/js/editor.js:153
+#: assets/js/editor.js:178
+msgid "Embedded Form"
+msgstr ""
+
+#: assets/js/editor.js:154
+msgid "Paste the form's address."
+msgstr ""
+
+#: assets/js/editor.js:180
+msgid "The heading is hidden on the page and read by screen readers."
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block title"
+msgid "Embedded Form"
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block description"
+msgid "Embed a form from an allowed site. The frame grows to fit the form."
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "iframe"
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "embed"
+msgstr ""
+
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "referral"
 msgstr ""
