@@ -78,9 +78,9 @@ Developed and maintained by UAMS Web Services.
 
 Developers:
 
-- First Last
+- Todd McKee
 
-A plugin made from the template replaces the placeholder with its own developers: a person with a merged commit on the default branch, by full name, in alphabetical order by surname. Bots and AI tools are not listed. The header names UAMS Web Services as the `Author` and not individual developers, and a fork of a third-party project keeps the upstream `Author` and `Author URI` and credits UAMS Web Services' changes here instead.
+Developers are listed by full name, in alphabetical order by surname: each person with a merged commit on the default branch. Bots and AI tools are not listed. The plugin header names UAMS Web Services as the `Author`, not individual developers.
 
 ## License
 
