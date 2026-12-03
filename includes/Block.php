@@ -88,7 +88,7 @@ final class Block
         $url = $attributes['url'] ?? null;
         $origin = is_string($url) ? Origins::allowed_origin($url, Settings::allowed_origins()) : null;
 
-        if ($origin === null || ! is_string($url)) {
+        if ($origin === null) {
             // Editors see why in the block editor; visitors see nothing.
             return '';
         }
