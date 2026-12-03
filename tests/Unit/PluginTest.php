@@ -16,10 +16,7 @@ use UAMSWeb\EmbeddedForms\Settings;
 use function Brain\Monkey\Actions\expectAdded;
 
 beforeEach(function (): void {
-    if (! defined('UAMSWP_EMBEDDED_FORMS_FILE')) {
-        define('UAMSWP_EMBEDDED_FORMS_FILE', '/plugins/uamswp-embedded-forms/uamswp-embedded-forms.php');
-        define('UAMSWP_EMBEDDED_FORMS_VERSION', '0.1.0');
-    }
+    definePluginConstants();
 });
 
 it('registers its hooks on boot', function (): void {

@@ -9,6 +9,8 @@
 
 declare(strict_types=1);
 
+use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
+
 use function Brain\Monkey\setUp;
 use function Brain\Monkey\tearDown;
 
@@ -19,17 +21,36 @@ use function Brain\Monkey\tearDown;
  * verifies every expectation the test set (a `->once()` that never happened
  * fails here) and removes every mock, so nothing leaks into the next test.
  *
- * The assertion count: Brain Monkey's expectations are Mockery expectations,
- * which PHPUnit does not count. Without adding them, a test whose only check is
+ * The Mockery trait: Brain Monkey's expectations are Mockery expectations,
+ * which PHPUnit does not count. Without the trait, a test whose only check is
  * `Functions\expect(...)->once()` reports as risky, and failOnRisky fails it.
  */
-uses()
+uses(MockeryPHPUnitIntegration::class)
     ->beforeEach(function (): void {
         setUp();
     })
     ->afterEach(function (): void {
-        $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
-
         tearDown();
     })
     ->in('Unit');
+
+/**
+ * Define the main file's constants, which the Unit suite never loads.
+ *
+ * Through variables, so PHPStan keeps the main file's definitions: a literal
+ * define() here would give the constant a second type, and which one PHPStan
+ * took would depend on the files it was given.
+ */
+function definePluginConstants(): void
+{
+    $constants = [
+        'UAMSWP_EMBEDDED_FORMS_FILE' => '/plugins/uamswp-embedded-forms/uamswp-embedded-forms.php',
+        'UAMSWP_EMBEDDED_FORMS_VERSION' => '0.1.0',
+    ];
+
+    foreach ($constants as $name => $value) {
+        if (! defined($name)) {
+            define($name, $value);
+        }
+    }
+}

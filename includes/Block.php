@@ -40,6 +40,9 @@ final class Block
         $url = plugin_dir_url(UAMSWP_EMBEDDED_FORMS_FILE);
         $dir = dirname(UAMSWP_EMBEDDED_FORMS_FILE);
 
+        // Defined at run time from the header, so its type is checked before use.
+        $version = is_string(UAMSWP_EMBEDDED_FORMS_VERSION) ? UAMSWP_EMBEDDED_FORMS_VERSION : null;
+
         wp_register_script(
             self::RESIZER_HANDLE,
             $url.'assets/vendor/iframe-resizer/iframe-resizer.parent.js',
@@ -52,7 +55,7 @@ final class Block
             self::VIEW_HANDLE,
             $url.'assets/js/view.js',
             [self::RESIZER_HANDLE],
-            UAMSWP_EMBEDDED_FORMS_VERSION,
+            $version,
             ['in_footer' => true]
         );
 
@@ -60,7 +63,7 @@ final class Block
             self::EDITOR_HANDLE,
             $url.'assets/js/editor.js',
             ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n'],
-            UAMSWP_EMBEDDED_FORMS_VERSION,
+            $version,
             ['in_footer' => true]
         );
 
