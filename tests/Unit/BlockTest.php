@@ -21,14 +21,11 @@ beforeEach(function (): void {
     when('esc_url')->returnArg();
     when('get_site_option')->justReturn(['https://forms.example.org']);
     when('wp_unique_id')->justReturn('uamswp-embedded-form-1');
-    when('get_block_wrapper_attributes')->alias(static fn (array $extra): string => 'class="wp-block-uamswp-embedded-form '.$extra['class'].'"');
+    when('get_block_wrapper_attributes')->alias(static fn (array $extra): string => 'class="wp-block-uamswp-embedded-form '.(is_string($extra['class']) ? $extra['class'] : '').'"');
 });
 
 it('registers the three scripts and the block', function (): void {
-    if (! defined('UAMSWP_EMBEDDED_FORMS_FILE')) {
-        define('UAMSWP_EMBEDDED_FORMS_FILE', '/plugins/uamswp-embedded-forms/uamswp-embedded-forms.php');
-        define('UAMSWP_EMBEDDED_FORMS_VERSION', '0.1.0');
-    }
+    definePluginConstants();
 
     when('plugin_dir_url')->justReturn('https://example.org/plugins/uamswp-embedded-forms/');
     when('wp_json_encode')->alias(static fn (mixed $value): string => (string) json_encode($value, JSON_UNESCAPED_SLASHES));
@@ -47,7 +44,8 @@ it('registers the three scripts and the block', function (): void {
 });
 
 it('renders nothing without a URL or for an origin not on the list', function (array $attributes): void {
-    expect(Block::render($attributes))->toBe('');
+    // Block::render() takes attributes keyed by name, and a dataset array is only `array`.
+    expect(Block::render(array_filter($attributes, is_string(...), ARRAY_FILTER_USE_KEY)))->toBe('');
 })->with([
     'no URL' => [[]],
     'not listed' => [['url' => 'https://evil.example.org/form']],
