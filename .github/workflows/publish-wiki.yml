@@ -1,14 +1,16 @@
 name: Publish wiki
 
-# Publishes docs/wiki/ to the repository's GitHub wiki (#40). The pages are written and reviewed
+# Publishes docs/wiki/ to the repository's GitHub wiki. The pages are written and reviewed
 # here; the action replaces the whole wiki with the folder on every run, so a page edited in the
 # browser is overwritten. The `github-wiki` skill (.claude/skills/github-wiki/SKILL.md) records
 # how the action behaves at the pinned commit.
 #
-# It runs by hand only. Adding `release: types: [published]` would publish with each release,
-# so the wiki describes what people install. It does not run on pull requests.
+# It runs on each published release, so the wiki describes what people install, and by hand
+# (docs/DECISIONS.md). It does not run on pull requests.
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
 
 concurrency:
