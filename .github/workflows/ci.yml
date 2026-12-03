@@ -15,7 +15,7 @@ name: CI
 # runners its classification names. `integration` stays here as a plain job beside the call, because its MySQL service and
 # WordPress download are not in the chain (UAMS-Web/uams-claude-skills#607).
 #
-# The last job, `CI`, is the one check a ruleset would require from this workflow (with the two
+# The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
 # pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the
 # call, `legs`, `integration` and `spell`, runs `if: always()`, and fails unless every needed job reports
 # `success`: a `skipped` or `cancelled` job fails it. The call ends in a `Chain result` job
@@ -130,7 +130,7 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
-  # The one check a ruleset would require from this workflow.
+  # The one check a ruleset requires from this workflow.
   ci:
     name: CI
     needs: [checks, legs, integration, spell]

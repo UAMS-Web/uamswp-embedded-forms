@@ -60,7 +60,7 @@ It boots WordPress through `wp-phpunit` and **drops and rebuilds every table in 
 
 ## Checks
 
-This repository is public. Its `CI` workflow (`.github/workflows/ci.yml`) runs the shared chain from `UAMS-Web/uams-ci-workflows` on every pull request and on every push to `main`. `main` requires a pull request and requires no status check, so read the results before merging. [Continuous integration](docs/wiki/Continuous-integration.md) lists the jobs.
+This repository is public. Its `CI` workflow (`.github/workflows/ci.yml`) runs the shared chain from `UAMS-Web/uams-ci-workflows` on every pull request and on every push to `main`. `main` requires a pull request and three passing checks: `CI`, `Attribution footer` and `Closing keywords`. [Continuous integration](docs/wiki/Continuous-integration.md) lists the jobs.
 
 ## Cut a release
 
