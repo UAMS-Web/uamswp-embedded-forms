@@ -27,7 +27,21 @@ jobs:
       # Pushing to the wiki's git repository
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The check compares each page with the release tags
+          fetch-depth: 0
+
+      # RELEASE is empty on a manual run, where the highest version tag stands in, if any
+      - name: Check the pages are current
+        env:
+          RELEASE: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -n "$RELEASE" ]; then
+            node .claude/skills/github-wiki/scripts/check-wiki-current.mjs --require-release --release "$RELEASE"
+          else
+            node .claude/skills/github-wiki/scripts/check-wiki-current.mjs
+          fi
 
       # Pinned to the commit of v5.0.6. Take input names from that commit's action.yml, not
       # from the README on the action's default branch, which describes unreleased changes.
