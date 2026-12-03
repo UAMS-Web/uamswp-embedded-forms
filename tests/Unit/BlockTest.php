@@ -71,9 +71,10 @@ it('renders the heading, the frame and the fallback link', function (): void {
 });
 
 it('leaves the fallback link out unless the block asks for it', function (array $attributes): void {
-    expect(Block::render(['url' => 'https://forms.example.org/f'] + $attributes))
-        ->not->toContain('uamswp-embedded-form__fallback')
-        ->not->toContain('Trouble with the form?');
+    $html = Block::render(['url' => 'https://forms.example.org/f'] + $attributes);
+
+    expect($html)->not->toContain('uamswp-embedded-form__fallback');
+    expect($html)->not->toContain('Trouble with the form?');
 })->with([
     'not set' => [[]],
     'false' => [['showFallbackLink' => false]],
