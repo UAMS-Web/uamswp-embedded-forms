@@ -1,5 +1,3 @@
-Written against v0.2.0.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [Refusing to run: the Integration suite's own Composer setup is not installed](#refusing-to-run-the-integration-suites-own-composer-setup-is-not-installed)

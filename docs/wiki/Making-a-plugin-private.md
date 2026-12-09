@@ -1,5 +1,3 @@
-Written against v0.2.0.
-
 This repository is public, where GitHub Actions minutes are free. A private repository pays for them, so if this one is made private, its checks move to a developer's machine.
 
 ## Steps
