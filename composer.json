@@ -19,6 +19,7 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "UAMSWeb\\EmbeddedForms\\": "includes/",
             "UAMSWeb\\EmbeddedForms\\Tests\\": "tests/"
         }
     },
