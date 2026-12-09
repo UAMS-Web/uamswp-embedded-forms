@@ -1,5 +1,3 @@
-Written against v0.2.0.
-
 What the **Embedded Form** block does with a form's address, heading and frame. [Using the block (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-block) gives the steps for adding one.
 
 ## Allowed origins
