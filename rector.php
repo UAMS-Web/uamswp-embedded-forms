@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector;
 use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
@@ -24,6 +25,9 @@ return RectorConfig::configure()
         // finds a hook by the callable it was added with, and a first-class
         // callable is a new Closure on every call, so it could never be removed.
         ArrayToFirstClassCallableRector::class,
+        // Rector 2.9.3 rewrites the `defined('ABSPATH') || exit;` guard into a
+        // block `if`. The two behave the same, so the guard keeps its short form.
+        InlineIfToExplicitIfRector::class,
     ])
     ->withPreparedSets(
         deadCode: true,
