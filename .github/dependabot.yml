@@ -47,3 +47,6 @@ updates:
     groups:
       actions:
         patterns: ['*']
+    ignore:
+      # The sync owns this pin; the "Synced files" check refuses a local bump.
+      - dependency-name: "UAMS-Web/uams-ci-workflows/.github/workflows/pr-body-checks.yml"
