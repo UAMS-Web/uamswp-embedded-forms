@@ -1,6 +1,6 @@
 # UAMS Embedded Forms
 
-A WordPress plugin that embeds forms from allowed sites with a block. The frame is sized to the form by [iframe-resizer](https://iframe-resizer.com), so the page never shows a second scroll bar or a cut-off form. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
+A WordPress plugin that embeds forms from allowed sites with two blocks. The frame is sized to the form by [iframe-resizer](https://iframe-resizer.com), so the page never shows a second scroll bar or a cut-off form. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
 
 The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the guides, the reference and troubleshooting.
 
@@ -14,14 +14,16 @@ The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the gui
 1. Deploy the plugin folder to `wp-content/plugins/` (sites deploy a branch through WP Pusher), or upload a release ZIP on the Plugins screen.
 2. Activate the plugin. On a multisite network, activate it for the network or for a single site.
 
-## Using the block
+## Using the blocks
+
+There are two blocks. **Embedded Form** is the form alone, for basic text pages and for the inside of a `UAMS Section`. **UAMS Embedded Form** is a landing page module with its own heading, description and background color, for the Marketing Landing Page template.
 
 1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`.
-2. **Add the block.** Insert **Embedded Form** and paste the form's address.
-3. **Set the heading.** Choose its level. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
+2. **Add a block.** Insert **Embedded Form** or **UAMS Embedded Form** and paste the form's address.
+3. **Fill in the module (UAMS Embedded Form only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
 4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form. It is off by default.
 
-[The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes what the plugin does with the address, the heading and the frame.
+[The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes the two blocks and what the plugin does with the address and the frame.
 
 ### What the form's site provides
 

@@ -9,11 +9,13 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
+use UAMSWeb\EmbeddedForms\AllowedBlocks;
 use UAMSWeb\EmbeddedForms\Block;
 use UAMSWeb\EmbeddedForms\Plugin;
 use UAMSWeb\EmbeddedForms\Settings;
 
 use function Brain\Monkey\Actions\expectAdded;
+use function Brain\Monkey\Filters\expectAdded as expectFilterAdded;
 
 beforeEach(function (): void {
     definePluginConstants();
@@ -23,6 +25,8 @@ it('registers its hooks on boot', function (): void {
     Functions\when('is_multisite')->justReturn(true);
     expectAdded('init')->once()->with([Plugin::class, 'load_textdomain']);
     expectAdded('init')->once()->with([Block::class, 'register']);
+    expectFilterAdded('uamswp_section_allowed_blocks')->once()->with([AllowedBlocks::class, 'section']);
+    expectFilterAdded('allowed_block_types_all')->once()->with([AllowedBlocks::class, 'marketing'], 120, 2);
     expectAdded('network_admin_menu')->once()->with([Settings::class, 'register_page']);
     expectAdded('admin_post_'.Settings::ACTION)->once()->with([Settings::class, 'handle_save']);
 

@@ -14,19 +14,6 @@
 			"type": "string",
 			"default": ""
 		},
-		"heading": {
-			"type": "string",
-			"default": ""
-		},
-		"headingLevel": {
-			"type": "integer",
-			"default": 2,
-			"enum": [2, 3, 4, 5, 6]
-		},
-		"hideHeading": {
-			"type": "boolean",
-			"default": false
-		},
 		"showFallbackLink": {
 			"type": "boolean",
 			"default": false

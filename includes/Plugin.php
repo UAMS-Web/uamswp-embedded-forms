@@ -19,6 +19,9 @@ final class Plugin
     {
         add_action('init', [self::class, 'load_textdomain']);
         add_action('init', [Block::class, 'register']);
+        add_filter('uamswp_section_allowed_blocks', [AllowedBlocks::class, 'section']);
+        // Later than the theme's own restriction of the marketing template, at priority 110.
+        add_filter('allowed_block_types_all', [AllowedBlocks::class, 'marketing'], 120, 2);
         add_action(Settings::menu_hook(), [Settings::class, 'register_page']);
         add_action('admin_post_'.Settings::ACTION, [Settings::class, 'handle_save']);
     }

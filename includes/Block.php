@@ -1,10 +1,11 @@
 <?php
 
 /**
- * The Embedded Form block: a heading and an iframe that iframe-resizer sizes
- * to the form inside it.
+ * The inline Embedded Form block: an iframe that iframe-resizer sizes to the
+ * form inside it. This class also registers the scripts both blocks share and
+ * the module block (ModuleBlock).
  *
- * The block is dynamic, so the markup lives here and a change to it reaches
+ * The blocks are dynamic, so the markup lives here and a change to it reaches
  * every saved block without a block validation error. The front-end scripts
  * load only on pages that render the block (block.json `viewScript`).
  */
@@ -33,7 +34,7 @@ final class Block
     public const EDITOR_HANDLE = 'uamswp-embedded-forms-editor';
 
     /**
-     * Register the scripts and the block.
+     * Register the scripts and both blocks.
      */
     public static function register(): void
     {
@@ -78,67 +79,70 @@ final class Block
         register_block_type($dir.'/blocks/embedded-form', [
             'render_callback' => [self::class, 'render'],
         ]);
+
+        register_block_type($dir.'/blocks/embedded-form-module', [
+            'render_callback' => [ModuleBlock::class, 'render'],
+        ]);
     }
 
     /**
-     * The block's markup, or nothing when its URL is missing or not from an
-     * allowed origin. The fallback link is printed only when the block asks
-     * for it.
+     * The inline block's markup: the form and, when asked for, the fallback
+     * link. Nothing when its URL is missing or not from an allowed origin.
+     *
+     * A block saved before 0.3.0 still carries `heading`, `headingLevel` and
+     * `hideHeading`; they are ignored.
      *
      * @param  array<string, mixed>  $attributes
      */
     public static function render(array $attributes): string
     {
-        $url = $attributes['url'] ?? null;
-        $origin = is_string($url) ? Origins::allowed_origin($url, Settings::allowed_origins()) : null;
+        $form = self::form($attributes, __('Embedded form', 'uamswp-embedded-forms'));
 
-        if ($origin === null) {
+        if ($form === '') {
             // Editors see why in the block editor; visitors see nothing.
             return '';
         }
 
-        $heading = isset($attributes['heading']) && is_string($attributes['heading']) ? trim($attributes['heading']) : '';
-        $hide_heading = ! empty($attributes['hideHeading']);
-        $level = isset($attributes['headingLevel']) && is_int($attributes['headingLevel'])
-            ? max(2, min(6, $attributes['headingLevel']))
-            : 2;
+        return sprintf(
+            '<div %1$s>%2$s</div>',
+            get_block_wrapper_attributes(['class' => 'uamswp-embedded-form']),
+            $form
+        );
+    }
 
-        $id = wp_unique_id('uamswp-embedded-form-');
-        $title = $heading !== '' ? $heading : __('Embedded form', 'uamswp-embedded-forms');
+    /**
+     * The iframe and, when the block asks for it, the fallback link: what both
+     * blocks put around their own markup. Empty when the URL is missing or not
+     * from an allowed origin.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @param  string  $title  The frame's starting title.
+     */
+    public static function form(array $attributes, string $title): string
+    {
+        $url = $attributes['url'] ?? null;
+        $origin = is_string($url) ? Origins::allowed_origin($url, Settings::allowed_origins()) : null;
 
-        $parts = [];
-
-        if ($heading !== '') {
-            $classes = 'uamswp-embedded-form__heading'.($hide_heading ? ' uamswp-embedded-form__heading--hidden sr-only' : '');
-            $parts[] = sprintf(
-                '<h%1$d id="%2$s-heading" class="%3$s">%4$s</h%1$d>',
-                $level,
-                esc_attr($id),
-                esc_attr($classes),
-                esc_html($heading)
-            );
+        if ($origin === null) {
+            return '';
         }
 
-        $parts[] = sprintf(
+        $html = sprintf(
             '<iframe id="%1$s" class="uamswp-embedded-form__frame" src="%2$s" title="%3$s" data-uamswp-embedded-form data-origin="%4$s"></iframe>',
-            esc_attr($id),
+            esc_attr(wp_unique_id('uamswp-embedded-form-')),
             esc_url(Origins::embed_url($url)),
             esc_attr($title),
             esc_attr($origin)
         );
 
         if (! empty($attributes['showFallbackLink'])) {
-            $parts[] = sprintf(
+            $html .= sprintf(
                 '<p class="uamswp-embedded-form__fallback"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
                 esc_url($url),
                 esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
             );
         }
 
-        return sprintf(
-            '<div %1$s>%2$s</div>',
-            get_block_wrapper_attributes(['class' => 'uamswp-embedded-form']),
-            implode('', $parts)
-        );
+        return $html;
     }
 }
