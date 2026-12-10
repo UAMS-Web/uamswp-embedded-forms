@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T22:14:12+00:00\n"
+"POT-Creation-Date: 2026-12-10T18:02:04+00:00\n"
 "Project-Id-Version: UAMS Embedded Forms 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
 "X-Domain: uamswp-embedded-forms\n"
@@ -39,11 +39,12 @@ msgstr ""
 msgid "https://communications.uams.edu/web/"
 msgstr ""
 
-#: includes/Block.php:107
+#: includes/Block.php:99
+#: includes/ModuleBlock.php:33
 msgid "Embedded form"
 msgstr ""
 
-#: includes/Block.php:134
+#: includes/Block.php:150
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 
@@ -75,65 +76,123 @@ msgstr ""
 msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
 msgstr ""
 
-#: assets/js/editor.js:65
+#: assets/js/editor.js:60
 msgid "Form"
 msgstr ""
 
-#: assets/js/editor.js:67
-#: assets/js/editor.js:172
+#: assets/js/editor.js:62
+#: assets/js/editor.js:230
 msgid "Form URL"
 msgstr ""
 
-#: assets/js/editor.js:70
+#: assets/js/editor.js:65
 msgid "The plugin adds \"embedded\" to the address; any other query string (tracking tags and the like) is kept."
 msgstr ""
 
-#: assets/js/editor.js:80
+#: assets/js/editor.js:75
 msgid "Show the \"Trouble with the form? Open it in a new tab.\" link"
 msgstr ""
 
-#: assets/js/editor.js:93
-#: assets/js/editor.js:95
-msgid "Heading"
+#: assets/js/editor.js:100
+msgid "Module"
 msgstr ""
 
-#: assets/js/editor.js:97
+#: assets/js/editor.js:102
+msgid "Module Heading"
+msgstr ""
+
+#: assets/js/editor.js:104
 msgid "Even if this heading is hidden, it is necessary for accessibility."
 msgstr ""
 
-#: assets/js/editor.js:107
-msgid "Heading level"
-msgstr ""
-
-#: assets/js/editor.js:118
+#: assets/js/editor.js:114
 msgid "Hide the Module Heading?"
 msgstr ""
 
-#: assets/js/editor.js:119
+#: assets/js/editor.js:115
 msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
 msgstr ""
 
-#: assets/js/editor.js:138
+#: assets/js/editor.js:126
+msgid "Description"
+msgstr ""
+
+#: assets/js/editor.js:128
+msgid "Optional description. There is a 290 character limit."
+msgstr ""
+
+#: assets/js/editor.js:139
+msgid "Background Color"
+msgstr ""
+
+#: assets/js/editor.js:143
+msgid "Auto"
+msgstr ""
+
+#: assets/js/editor.js:147
+msgid "White"
+msgstr ""
+
+#: assets/js/editor.js:151
+msgid "Gray"
+msgstr ""
+
+#: assets/js/editor.js:180
+msgid "UAMS Embedded Form"
+msgstr ""
+
+#: assets/js/editor.js:181
+msgid "Embedded Form"
+msgstr ""
+
+#: assets/js/editor.js:196
 msgid "Use a full https address for the form."
 msgstr ""
 
 #. translators: %s: the form's origin, such as https://forms.example.org
-#: assets/js/editor.js:149
+#: assets/js/editor.js:207
 #, js-format
 msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
 msgstr ""
 
-#: assets/js/editor.js:165
-#: assets/js/editor.js:190
-msgid "Embedded Form"
-msgstr ""
-
-#: assets/js/editor.js:166
+#: assets/js/editor.js:224
 msgid "Paste the form's address."
 msgstr ""
 
-#: assets/js/editor.js:192
+#: assets/js/editor.js:252
 msgid "The heading is hidden on the page and read by screen readers."
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+msgctxt "block title"
+msgid "UAMS Embedded Form"
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+msgctxt "block description"
+msgid "A landing page module with a heading, a description and a form from an allowed site."
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+msgctxt "block keyword"
+msgid "uams"
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+msgctxt "block keyword"
+msgid "module"
+msgstr ""
+
+#: blocks/embedded-form-module/block.json
+#: blocks/embedded-form/block.json
+msgctxt "block keyword"
+msgid "embed"
 msgstr ""
 
 #: blocks/embedded-form/block.json
@@ -148,17 +207,7 @@ msgstr ""
 
 #: blocks/embedded-form/block.json
 msgctxt "block keyword"
-msgid "form"
-msgstr ""
-
-#: blocks/embedded-form/block.json
-msgctxt "block keyword"
 msgid "iframe"
-msgstr ""
-
-#: blocks/embedded-form/block.json
-msgctxt "block keyword"
-msgid "embed"
 msgstr ""
 
 #: blocks/embedded-form/block.json

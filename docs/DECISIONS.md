@@ -163,3 +163,13 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** Publishing by hand only (the wiki drifts from the release with nothing to prompt a run). Publishing on every push to `main` (it shows text for unreleased behavior as if it were current). Keeping the reference in the README (search engines would index it there and do not index a wiki below 500 stars, but the README would carry the long-form material).
 
 **Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/21
+
+## 2026-12-10 A module block and an inline block (#42)
+
+**Decision.** The plugin has two blocks. `uamswp/embedded-form` keeps its name and holds only the form URL and the fallback link; saved blocks drop the heading they carried. `uamswp/embedded-form-module`, UAMS Embedded Form, is a landing page module whose markup follows the `uams-2020` Stacked Image & Text block with the form where the cards sit. The plugin adds the inline block through the theme's `uamswp_section_allowed_blocks` filter, and the module block through an `allowed_block_types_all` filter at priority 120 on pages using `templates/marketing.php`. The inline block can still be inserted at the top level of a marketing page.
+
+**Why.** A form on a landing page needs the same heading, description and background as its neighbors, and a form inside a section or a text page needs none of them. The theme merges the section's list into the marketing template's list, and `allowed_block_types_all` has no separate list for inner blocks.
+
+**Rejected.** Removing the inline block from the marketing template's list, which would also bar it from a `UAMS Section` on that page. One block with the module fields switched on by context. An ACF block, for the reason given on 2026-12-03.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/42

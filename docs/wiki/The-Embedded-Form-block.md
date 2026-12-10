@@ -1,12 +1,25 @@
-What the **Embedded Form** block does with a form's address, heading and frame. [Using the block (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-block) gives the steps for adding one.
+The plugin has two blocks that share the allowed list, the frame and the fallback link. [Using the blocks (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-blocks) gives the steps for adding one.
+
+| Block | For | Fields |
+| --- | --- | --- |
+| **Embedded Form** | Basic text pages and the inside of a `UAMS Section` | Form URL, fallback link |
+| **UAMS Embedded Form** | The Marketing Landing Page template | Module heading, **Hide the Module Heading?**, description, background color, form URL, fallback link |
 
 ## Allowed origins
 
 The allowed list holds one origin per line, such as `https://forms.example.org`. Only https is accepted. On a multisite network the list is edited under Network Admin > Settings > Embedded Forms; on a single site, under Settings > Embedded Forms. A form from any other origin does not render, and the editor says why.
 
-## The heading
+## The module block
 
-The heading level runs from H2 to H6. **Hide the Module Heading?** hides it on screen while screen readers and search engines still read it. The heading is needed for the page's hierarchy even when hidden, and a visible heading is the better choice in most cases.
+The markup follows the theme's Stacked Image & Text block, with the form where that block's cards sit, so the theme's module styles apply. The heading is an H2. **Hide the Module Heading?** hides it on screen while screen readers and search engines still read it. The heading is needed for the page's hierarchy even when hidden, and a visible heading is the better choice in most cases. The background color is Auto, White or Gray.
+
+## Where each block can be inserted
+
+The plugin adds **Embedded Form** to the blocks a `UAMS Section` may hold, and **UAMS Embedded Form** to the blocks allowed on a page using the Marketing Landing Page template. The theme merges the section's list into that template's list, so **Embedded Form** can also be inserted at the top level of a marketing page.
+
+## Blocks saved before 0.3.0
+
+The **Embedded Form** block had a heading, a heading level and **Hide the Module Heading?**. A saved block keeps its form address and fallback link setting and no longer prints the heading.
 
 ## The fallback link
 
@@ -14,7 +27,7 @@ Since v0.2.0. With **Show the "Trouble with the form? Open it in a new tab." lin
 
 ## The frame's title
 
-The frame's `title` starts as the heading (or "Embedded form" without one). iframe-resizer 5.5.9 then replaces it with the form page's own `<title>` once the form loads, even though the frame already has one, so the form page's title is what screen readers announce for the frame.
+The frame's `title` starts as the module heading (or "Embedded form" for the inline block, or a module without a heading). iframe-resizer 5.5.9 then replaces it with the form page's own `<title>` once the form loads, even though the frame already has one, so the form page's title is what screen readers announce for the frame.
 
 ## The form's address
 

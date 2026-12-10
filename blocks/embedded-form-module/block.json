@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "uamswp/embedded-form-module",
+	"version": "0.2.0",
+	"title": "UAMS Embedded Form",
+	"category": "embed",
+	"icon": "feedback",
+	"description": "A landing page module with a heading, a description and a form from an allowed site.",
+	"keywords": ["uams", "form", "module", "embed"],
+	"textdomain": "uamswp-embedded-forms",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"hideHeading": {
+			"type": "boolean",
+			"default": false
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"background": {
+			"type": "string",
+			"default": "bg-auto",
+			"enum": ["bg-auto", "bg-white", "bg-gray"]
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"showFallbackLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"anchor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"anchor": true
+	},
+	"editorScript": "uamswp-embedded-forms-editor",
+	"viewScript": "uamswp-embedded-forms-view",
+	"style": ["file:../embedded-form/style.css", "file:./style.css"]
+}

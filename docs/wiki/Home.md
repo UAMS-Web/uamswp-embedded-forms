@@ -1,10 +1,10 @@
-UAMS Embedded Forms adds the Embedded Form block: a form from an allowed site, in a frame that iframe-resizer sizes to the form, with a heading that can be hidden on screen and still read by screen readers.
+UAMS Embedded Forms adds two blocks that show a form from an allowed site, in a frame that iframe-resizer sizes to the form: **Embedded Form**, the form alone, and **UAMS Embedded Form**, a landing page module with a heading, a description and a background color.
 
-This wiki holds the long-form documentation: the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme) keeps the overview, requirements, installation, using the block and the development commands.
+This wiki holds the long-form documentation: the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme) keeps the overview, requirements, installation, using the blocks and the development commands.
 
 ## Getting started
 
-- [Using the block (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-block): the steps for adding a form, and what the form's site provides.
+- [Using the blocks (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-blocks): the steps for adding a form, and what the form's site provides.
 
 ## Guides
 
@@ -19,7 +19,7 @@ This wiki holds the long-form documentation: the task guides, the reference and 
 
 ## Reference
 
-- [The Embedded Form block](The-Embedded-Form-block.md): the allowed origins, the heading, the frame's title and the form's address.
+- [The Embedded Form block](The-Embedded-Form-block.md): the two blocks, the allowed origins, the frame's title and the form's address.
 - [File layout](File-layout.md): where each part of the plugin lives.
 - [Continuous integration](Continuous-integration.md): the jobs in `ci.yml` and the shared chain it calls, and the `CI` check.
 

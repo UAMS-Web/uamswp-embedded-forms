@@ -2,7 +2,7 @@
 
 **Getting started**
 
-- [Using the block (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-block)
+- [Using the blocks (README)](https://github.com/UAMS-Web/uamswp-embedded-forms#using-the-blocks)
 
 **Guides**
 
