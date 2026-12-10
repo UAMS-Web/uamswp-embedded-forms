@@ -20,12 +20,12 @@ beforeEach(function (): void {
     when('esc_url')->returnArg();
     when('get_site_option')->justReturn(['https://forms.example.org']);
     when('wp_unique_id')->alias(static fn (string $prefix): string => $prefix.'1');
-    // Prints what it is given, so a test reads exactly what the block asked for.
+    // Prints what it is given, escaping each value as core does.
     when('get_block_wrapper_attributes')->alias(static function (array $extra): string {
         $pairs = [];
 
         foreach ($extra as $name => $value) {
-            $pairs[] = $name.'="'.(is_string($value) ? $value : '').'"';
+            $pairs[] = $name.'="'.esc_attr(is_string($value) ? $value : '').'"';
         }
 
         return implode(' ', $pairs);

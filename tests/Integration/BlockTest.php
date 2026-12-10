@@ -91,6 +91,14 @@ final class BlockTest extends IntegrationTestCase
         $this->assertTrue(wp_script_is(Block::VIEW_HANDLE, 'enqueued'));
     }
 
+    public function test_the_module_label_is_escaped(): void
+    {
+        $html = do_blocks(get_comment_delimited_block_content(ModuleBlock::NAME, ['url' => 'https://forms.example.org/f', 'heading' => 'A "B" <C>'], ''));
+
+        $this->assertStringContainsString('aria-label="A &quot;B&quot; &lt;C&gt;"', $html);
+        $this->assertStringNotContainsString('<C>', $html);
+    }
+
     public function test_the_inline_block_prints_its_anchor_once(): void
     {
         $html = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f","anchor":"refer"} /-->');
