@@ -51,25 +51,117 @@
 	}
 
 	/**
+	 * One text, textarea or select field: the WordPress component in the
+	 * sidebar, and the plugin's own markup in the edit view, where the help text
+	 * sits between the label and the input as on the theme's ACF blocks.
+	 *
+	 * @param {Object}  props  The block's edit props.
+	 * @param {boolean} canvas Whether the field is for the edit view.
+	 * @param {Object}  config The attribute name, type, label, help and options.
+	 * @return {Object} The field.
+	 */
+	function field( props, canvas, config ) {
+		var value = props.attributes[ config.name ] || '';
+		var change = function ( next ) {
+			var update = {};
+			update[ config.name ] = next;
+			props.setAttributes( update );
+		};
+
+		if ( ! canvas ) {
+			var Control = components.TextControl;
+
+			if ( config.type === 'textarea' ) {
+				Control = components.TextareaControl;
+			} else if ( config.type === 'select' ) {
+				Control = components.SelectControl;
+			}
+
+			return el( Control, {
+				label: config.label,
+				help: config.help,
+				type: config.type === 'url' ? 'url' : undefined,
+				value: value,
+				options: config.options,
+				maxLength: config.maxLength,
+				onChange: change,
+				__nextHasNoMarginBottom: true,
+			} );
+		}
+
+		var id = 'uamswp-embedded-form-' + props.clientId + '-' + config.name;
+		var control = {
+			id: id,
+			className: 'uamswp-embedded-form-field__input',
+			value: value,
+			maxLength: config.maxLength,
+			'aria-describedby': config.help ? id + '-help' : undefined,
+			onChange: function ( event ) {
+				change( event.target.value );
+			},
+		};
+		var input;
+
+		if ( config.type === 'textarea' ) {
+			control.rows = 4;
+			input = el( 'textarea', control );
+		} else if ( config.type === 'select' ) {
+			input = el.apply(
+				null,
+				[ 'select', control ].concat(
+					config.options.map( function ( option ) {
+						return el(
+							'option',
+							{ key: option.value, value: option.value },
+							option.label
+						);
+					} )
+				)
+			);
+		} else {
+			control.type = config.type;
+			input = el( 'input', control );
+		}
+
+		return el(
+			'div',
+			{ key: config.name, className: 'uamswp-embedded-form-field' },
+			el(
+				'label',
+				{ className: 'uamswp-embedded-form-field__label', htmlFor: id },
+				config.label
+			),
+			config.help
+				? el(
+						'p',
+						{
+							id: id + '-help',
+							className: 'uamswp-embedded-form-field__help',
+						},
+						config.help
+				  )
+				: null,
+			input
+		);
+	}
+
+	/**
 	 * The controls both blocks share: the form's address and the fallback link.
 	 *
-	 * @param {Object} props The block's edit props.
+	 * @param {Object}  props  The block's edit props.
+	 * @param {boolean} canvas Whether they are for the edit view.
 	 * @return {Array} The controls.
 	 */
-	function formFields( props ) {
+	function formFields( props, canvas ) {
 		return [
-			el( components.TextControl, {
-				label: __( 'Form URL', 'uamswp-embedded-forms' ),
+			field( props, canvas, {
+				name: 'url',
 				type: 'url',
-				value: props.attributes.url || '',
+				label: __( 'Form URL', 'uamswp-embedded-forms' ),
 				help: __(
 					'The plugin adds "embedded" to the address; any other query string (tracking tags and the like) is kept.',
 					'uamswp-embedded-forms'
 				),
-				onChange: function ( value ) {
-					props.setAttributes( { url: value } );
-				},
-				__nextHasNoMarginBottom: true,
 			} ),
 			el( components.CheckboxControl, {
 				label: __(
@@ -97,32 +189,30 @@
 			[
 				components.PanelBody,
 				{ title: __( 'Form', 'uamswp-embedded-forms' ) },
-			].concat( formFields( props ) )
+			].concat( formFields( props, false ) )
 		);
 	}
 
 	/**
 	 * The controls only the module block has.
 	 *
-	 * @param {Object} props The block's edit props.
+	 * @param {Object}  props  The block's edit props.
+	 * @param {boolean} canvas Whether they are for the edit view.
 	 * @return {Array} The controls.
 	 */
-	function moduleFields( props ) {
+	function moduleFields( props, canvas ) {
 		var attributes = props.attributes;
 		var setAttributes = props.setAttributes;
 
 		return [
-			el( components.TextControl, {
+			field( props, canvas, {
+				name: 'heading',
+				type: 'text',
 				label: __( 'Module Heading', 'uamswp-embedded-forms' ),
-				value: attributes.heading,
 				help: __(
 					'Even if this heading is hidden, it is necessary for accessibility.',
 					'uamswp-embedded-forms'
 				),
-				onChange: function ( value ) {
-					setAttributes( { heading: value } );
-				},
-				__nextHasNoMarginBottom: true,
 			} ),
 			el( components.ToggleControl, {
 				label: __( 'Hide the Module Heading?', 'uamswp-embedded-forms' ),
@@ -136,22 +226,20 @@
 				},
 				__nextHasNoMarginBottom: true,
 			} ),
-			el( components.TextareaControl, {
+			field( props, canvas, {
+				name: 'description',
+				type: 'textarea',
 				label: __( 'Description', 'uamswp-embedded-forms' ),
-				value: attributes.description,
 				help: __(
 					'Optional description. There is a 290 character limit.',
 					'uamswp-embedded-forms'
 				),
 				maxLength: 290,
-				onChange: function ( value ) {
-					setAttributes( { description: value } );
-				},
-				__nextHasNoMarginBottom: true,
 			} ),
-			el( components.SelectControl, {
+			field( props, canvas, {
+				name: 'background',
+				type: 'select',
 				label: __( 'Background Color', 'uamswp-embedded-forms' ),
-				value: attributes.background,
 				options: [
 					{
 						label: __( 'Auto', 'uamswp-embedded-forms' ),
@@ -166,10 +254,6 @@
 						value: 'bg-gray',
 					},
 				],
-				onChange: function ( value ) {
-					setAttributes( { background: value } );
-				},
-				__nextHasNoMarginBottom: true,
 			} ),
 		];
 	}
@@ -186,7 +270,7 @@
 			[
 				components.PanelBody,
 				{ title: __( 'Module', 'uamswp-embedded-forms' ) },
-			].concat( moduleFields( props ) )
+			].concat( moduleFields( props, false ) )
 		);
 	}
 
@@ -394,9 +478,13 @@
 				el( components.CardHeader, null, el( 'strong', null, name ) ),
 				el.apply(
 					null,
-					[ components.CardBody, null, notice ]
-						.concat( isModule ? moduleFields( props ) : [] )
-						.concat( formFields( props ) )
+					[
+						components.CardBody,
+						{ className: 'uamswp-embedded-form-fields' },
+						notice,
+					]
+						.concat( isModule ? moduleFields( props, true ) : [] )
+						.concat( formFields( props, true ) )
 				)
 			);
 		} else if ( isModule ) {
