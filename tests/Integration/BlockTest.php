@@ -91,6 +91,13 @@ final class BlockTest extends IntegrationTestCase
         $this->assertTrue(wp_script_is(Block::VIEW_HANDLE, 'enqueued'));
     }
 
+    public function test_the_inline_block_prints_its_anchor_once(): void
+    {
+        $html = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f","anchor":"refer"} /-->');
+
+        $this->assertSame(1, substr_count($html, 'id="refer"'));
+    }
+
     public function test_the_section_filter_adds_the_inline_block(): void
     {
         $this->assertSame(['core/paragraph', Block::NAME], apply_filters('uamswp_section_allowed_blocks', ['core/paragraph']));

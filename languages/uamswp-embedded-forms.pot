@@ -40,11 +40,11 @@ msgid "https://communications.uams.edu/web/"
 msgstr ""
 
 #: includes/Block.php:99
-#: includes/ModuleBlock.php:36
+#: includes/ModuleBlock.php:33
 msgid "Embedded form"
 msgstr ""
 
-#: includes/Block.php:142
+#: includes/Block.php:150
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 

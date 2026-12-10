@@ -22,7 +22,8 @@ beforeEach(function (): void {
     when('esc_url')->returnArg();
     when('get_site_option')->justReturn(['https://forms.example.org']);
     when('wp_unique_id')->justReturn('uamswp-embedded-form-1');
-    when('get_block_wrapper_attributes')->alias(static fn (array $extra): string => 'class="wp-block-uamswp-embedded-form '.(is_string($extra['class']) ? $extra['class'] : '').'"');
+    when('get_block_wrapper_attributes')->alias(static fn (array $extra): string => 'class="wp-block-uamswp-embedded-form '.(is_string($extra['class']) ? $extra['class'] : '').'"'
+        .(isset($extra['id']) && is_string($extra['id']) ? ' id="'.$extra['id'].'"' : ''));
 });
 
 it('registers the three scripts and both blocks', function (): void {
@@ -80,6 +81,15 @@ it('leaves the fallback link out unless the block asks for it', function (array 
 })->with([
     'not set' => [[]],
     'false' => [['showFallbackLink' => false]],
+]);
+
+it('puts a set anchor on the wrapper, and no id otherwise', function (mixed $anchor, string $start): void {
+    expect(Block::render(['url' => 'https://forms.example.org/f', 'anchor' => $anchor]))
+        ->toStartWith('<div class="wp-block-uamswp-embedded-form uamswp-embedded-form"'.$start.'><iframe ');
+})->with([
+    'set' => ['refer', ' id="refer"'],
+    'empty' => ['', ''],
+    'not text' => [7, ''],
 ]);
 
 it('renders a block saved before the split: no heading, the same form and link setting', function (bool $link): void {

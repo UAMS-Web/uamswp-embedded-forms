@@ -20,9 +20,6 @@ final class ModuleBlock
     /** The block's name, as in block.json. */
     public const NAME = 'uamswp/embedded-form-module';
 
-    /** The background color classes the theme's modules take. The first is the default. */
-    public const BACKGROUNDS = ['bg-auto', 'bg-white', 'bg-gray'];
-
     /**
      * The module's markup, or nothing when its URL is missing or not from an
      * allowed origin.
@@ -43,13 +40,15 @@ final class ModuleBlock
         $background = self::text($attributes, 'background');
         $align = self::text($attributes, 'align');
         $anchor = self::text($attributes, 'anchor');
+        // The classes the theme's modules take; the first is the default.
+        $backgrounds = ['bg-auto', 'bg-white', 'bg-gray'];
 
         $wrapper = [
             'class' => implode(' ', array_filter([
                 'uams-module',
                 'uamswp-embedded-form-module',
                 $align === '' ? '' : 'align'.$align,
-                in_array($background, self::BACKGROUNDS, true) ? $background : self::BACKGROUNDS[0],
+                in_array($background, $backgrounds, true) ? $background : $backgrounds[0],
             ])),
             'id' => $anchor !== '' ? $anchor : wp_unique_id('embedded-form-module-'),
         ];

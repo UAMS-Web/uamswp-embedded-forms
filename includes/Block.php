@@ -103,9 +103,17 @@ final class Block
             return '';
         }
 
+        $wrapper = ['class' => 'uamswp-embedded-form'];
+        $anchor = $attributes['anchor'] ?? null;
+
+        // WordPress 7.0 prints the anchor itself; 6.8 and 6.9 do not.
+        if (is_string($anchor) && $anchor !== '') {
+            $wrapper['id'] = $anchor;
+        }
+
         return sprintf(
             '<div %1$s>%2$s</div>',
-            get_block_wrapper_attributes(['class' => 'uamswp-embedded-form']),
+            get_block_wrapper_attributes($wrapper),
             $form
         );
     }
