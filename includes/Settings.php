@@ -115,7 +115,7 @@ final class Settings
             <?php if ($saved) { ?>
                 <div class="notice notice-success is-dismissible"><p><?php esc_html_e('Settings saved.', 'uamswp-embedded-forms'); ?></p></div>
             <?php } ?>
-            <p><?php esc_html_e('The Embedded Form block only embeds forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped.', 'uamswp-embedded-forms'); ?></p>
+            <p><?php esc_html_e('The UAMS Embedded Form blocks only embed forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped.', 'uamswp-embedded-forms'); ?></p>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                 <input type="hidden" name="action" value="<?php echo esc_attr(self::ACTION); ?>">
                 <?php wp_nonce_field(self::ACTION, self::NONCE); ?>

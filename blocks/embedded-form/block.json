@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "uamswp/embedded-form",
 	"version": "0.2.0",
-	"title": "Embedded Form",
+	"title": "UAMS Embedded Form (Inline)",
 	"category": "embed",
 	"icon": "feedback",
 	"description": "Embed a form from an allowed site. The frame grows to fit the form.",

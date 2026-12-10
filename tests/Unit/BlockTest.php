@@ -37,7 +37,7 @@ it('registers the three scripts and both blocks', function (): void {
 
     Functions\expect('wp_register_script')->once()->with(Block::RESIZER_HANDLE, $base.'assets/vendor/iframe-resizer/iframe-resizer.parent.js', [], Block::RESIZER_VERSION, $footer);
     Functions\expect('wp_register_script')->once()->with(Block::VIEW_HANDLE, $base.'assets/js/view.js', [Block::RESIZER_HANDLE], UAMSWP_EMBEDDED_FORMS_VERSION, $footer);
-    Functions\expect('wp_register_script')->once()->with(Block::EDITOR_HANDLE, $base.'assets/js/editor.js', ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n'], UAMSWP_EMBEDDED_FORMS_VERSION, $footer);
+    Functions\expect('wp_register_script')->once()->with(Block::EDITOR_HANDLE, $base.'assets/js/editor.js', ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n'], UAMSWP_EMBEDDED_FORMS_VERSION, $footer);
     Functions\expect('wp_add_inline_script')->once()->with(Block::EDITOR_HANDLE, 'window.uamswpEmbeddedForms = {"allowedOrigins":["https://forms.example.org"]};', 'before');
     Functions\expect('wp_set_script_translations')->once()->with(Block::EDITOR_HANDLE, 'uamswp-embedded-forms', '/plugins/uamswp-embedded-forms/languages');
     Functions\expect('register_block_type')->once()->with('/plugins/uamswp-embedded-forms/blocks/embedded-form', ['render_callback' => [Block::class, 'render']]);

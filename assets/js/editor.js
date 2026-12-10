@@ -1,9 +1,10 @@
 /**
- * The two Embedded Form blocks in the editor: the inline block, and the UAMS
+ * The two UAMS Embedded Form blocks in the editor: the inline block, and the
  * landing page module block.
  *
  * Written without JSX, against the wp.* globals, so the plugin ships with no
- * build step. The editor shows a summary card instead of the live form, so
+ * build step. A toolbar button switches a block between its fields and a preview
+ * of the published layout. The preview puts a stand-in where the form goes, so
  * editing a page never loads or submits the form itself. The blocks save no
  * markup: the server renders them (includes/Block.php, includes/ModuleBlock.php).
  */
@@ -12,6 +13,7 @@
 
 	var el = wp.element.createElement;
 	var Fragment = wp.element.Fragment;
+	var useState = wp.element.useState;
 	var __ = wp.i18n.__;
 	var sprintf = wp.i18n.sprintf;
 	var blockEditor = wp.blockEditor;
@@ -49,15 +51,13 @@
 	}
 
 	/**
-	 * The inspector panel both blocks share: the form's address and the fallback link.
+	 * The controls both blocks share: the form's address and the fallback link.
 	 *
 	 * @param {Object} props The block's edit props.
-	 * @return {Object} The panel.
+	 * @return {Array} The controls.
 	 */
-	function formPanel( props ) {
-		return el(
-			components.PanelBody,
-			{ title: __( 'Form', 'uamswp-embedded-forms' ) },
+	function formFields( props ) {
+		return [
 			el( components.TextControl, {
 				label: __( 'Form URL', 'uamswp-embedded-forms' ),
 				type: 'url',
@@ -81,23 +81,37 @@
 					props.setAttributes( { showFallbackLink: value } );
 				},
 				__nextHasNoMarginBottom: true,
-			} )
-		);
+			} ),
+		];
 	}
 
 	/**
-	 * The inspector panel only the module block has.
+	 * The inspector panel around the form controls.
 	 *
 	 * @param {Object} props The block's edit props.
 	 * @return {Object} The panel.
 	 */
-	function modulePanel( props ) {
+	function formPanel( props ) {
+		return el.apply(
+			null,
+			[
+				components.PanelBody,
+				{ title: __( 'Form', 'uamswp-embedded-forms' ) },
+			].concat( formFields( props ) )
+		);
+	}
+
+	/**
+	 * The controls only the module block has.
+	 *
+	 * @param {Object} props The block's edit props.
+	 * @return {Array} The controls.
+	 */
+	function moduleFields( props ) {
 		var attributes = props.attributes;
 		var setAttributes = props.setAttributes;
 
-		return el(
-			components.PanelBody,
-			{ title: __( 'Module', 'uamswp-embedded-forms' ) },
+		return [
 			el( components.TextControl, {
 				label: __( 'Module Heading', 'uamswp-embedded-forms' ),
 				value: attributes.heading,
@@ -156,7 +170,136 @@
 					setAttributes( { background: value } );
 				},
 				__nextHasNoMarginBottom: true,
-			} )
+			} ),
+		];
+	}
+
+	/**
+	 * The inspector panel around the module controls.
+	 *
+	 * @param {Object} props The block's edit props.
+	 * @return {Object} The panel.
+	 */
+	function modulePanel( props ) {
+		return el.apply(
+			null,
+			[
+				components.PanelBody,
+				{ title: __( 'Module', 'uamswp-embedded-forms' ) },
+			].concat( moduleFields( props ) )
+		);
+	}
+
+	/**
+	 * What stands where the form goes in the preview.
+	 *
+	 * @param {string}      name   The block's title.
+	 * @param {string}      url    The form URL.
+	 * @param {Object|null} notice The warning about the address, if any.
+	 * @return {Object} The stand-in.
+	 */
+	function standIn( name, url, notice ) {
+		var instructions = null;
+
+		if ( ! url ) {
+			instructions = __(
+				'Nothing shows on the page until the form has an address.',
+				'uamswp-embedded-forms'
+			);
+		} else if ( ! notice ) {
+			instructions = __(
+				'The form shows here on the page.',
+				'uamswp-embedded-forms'
+			);
+		}
+
+		return el(
+			components.Placeholder,
+			{ icon: 'feedback', label: name, instructions: instructions },
+			url
+				? el( 'code', { style: { wordBreak: 'break-all' } }, url )
+				: null,
+			notice
+		);
+	}
+
+	/**
+	 * The form's part of the preview: the stand-in and, when asked for, the
+	 * fallback link, which does nothing in the editor.
+	 *
+	 * @param {Object}      attributes The block's attributes.
+	 * @param {string}      name       The block's title.
+	 * @param {Object|null} notice     The warning about the address, if any.
+	 * @return {Array} The elements.
+	 */
+	function formPreview( attributes, name, notice ) {
+		return [
+			el(
+				Fragment,
+				{ key: 'form' },
+				standIn( name, attributes.url || '', notice )
+			),
+			attributes.showFallbackLink
+				? el(
+						'p',
+						{
+							key: 'fallback',
+							className: 'uamswp-embedded-form__fallback',
+						},
+						el(
+							'a',
+							null,
+							__(
+								'Trouble with the form? Open it in a new tab.',
+								'uamswp-embedded-forms'
+							)
+						)
+				  )
+				: null,
+		];
+	}
+
+	/**
+	 * The module's heading and description column in the preview, as
+	 * ModuleBlock::header() prints it.
+	 *
+	 * @param {Object} attributes The block's attributes.
+	 * @return {Object|null} The column, or null with neither.
+	 */
+	function header( attributes ) {
+		var heading = ( attributes.heading || '' ).trim();
+		var description = ( attributes.description || '' ).trim();
+		var hidden = !! attributes.hideHeading;
+		var hiddenClass = ' uamswp-embedded-form-module__hidden sr-only';
+
+		if ( ! heading && ! description ) {
+			return null;
+		}
+
+		return el(
+			'div',
+			{
+				className:
+					'col-12' + ( hidden && ! description ? hiddenClass : '' ),
+			},
+			heading
+				? el(
+						'h2',
+						{
+							className:
+								'module-title' +
+								( hidden && description ? hiddenClass : '' ),
+						},
+						el( 'span', { className: 'title' }, heading )
+				  )
+				: null,
+			description
+				? el(
+						'div',
+						{ className: 'module-description' },
+						el( 'p', null, description )
+				  )
+				: null
 		);
 	}
 
@@ -169,16 +312,44 @@
 	 */
 	function edit( props, isModule ) {
 		var attributes = props.attributes;
-		var setAttributes = props.setAttributes;
 		var url = attributes.url || '';
 		var origin = originOf( url );
 		var allowed = origin !== null && allowedOrigins.indexOf( origin ) !== -1;
-		var blockProps = blockEditor.useBlockProps( {
-			className: 'uamswp-embedded-form-editor',
-		} );
+		// A block with no address yet starts on its fields.
+		var editing = useState( ! url );
+		var isEditing = editing[ 0 ];
+		var setEditing = editing[ 1 ];
+		var classes = 'uamswp-embedded-form-editor';
+
+		if ( ! isEditing ) {
+			classes += isModule
+				? ' uams-module uamswp-embedded-form-module ' +
+				  ( attributes.background || 'bg-auto' )
+				: ' uamswp-embedded-form';
+		}
+
+		var blockProps = blockEditor.useBlockProps( { className: classes } );
 		var name = isModule
-			? __( 'UAMS Embedded Form', 'uamswp-embedded-forms' )
-			: __( 'Embedded Form', 'uamswp-embedded-forms' );
+			? __( 'UAMS Embedded Form (Block)', 'uamswp-embedded-forms' )
+			: __( 'UAMS Embedded Form (Inline)', 'uamswp-embedded-forms' );
+
+		var toolbar = el(
+			blockEditor.BlockControls,
+			null,
+			el(
+				components.ToolbarGroup,
+				null,
+				el( components.ToolbarButton, {
+					icon: isEditing ? 'visibility' : 'edit',
+					label: isEditing
+						? __( 'Switch to preview', 'uamswp-embedded-forms' )
+						: __( 'Switch to edit', 'uamswp-embedded-forms' ),
+					onClick: function () {
+						setEditing( ! isEditing );
+					},
+				} )
+			)
+		);
 
 		var inspector = el(
 			blockEditor.InspectorControls,
@@ -213,64 +384,84 @@
 			);
 		}
 
+		var tag = 'div';
 		var body;
 
-		if ( ! url ) {
+		if ( isEditing ) {
 			body = el(
-				components.Placeholder,
-				{
-					icon: 'feedback',
-					label: name,
-					instructions: __(
-						'Paste the form\'s address.',
-						'uamswp-embedded-forms'
-					),
-				},
-				el( components.TextControl, {
-					label: __( 'Form URL', 'uamswp-embedded-forms' ),
-					hideLabelFromVision: true,
-					type: 'url',
-					placeholder: 'https://',
-					value: url,
-					onChange: function ( value ) {
-						setAttributes( { url: value } );
-					},
-					__nextHasNoMarginBottom: true,
-				} )
+				components.Card,
+				null,
+				el( components.CardHeader, null, el( 'strong', null, name ) ),
+				el.apply(
+					null,
+					[ components.CardBody, null, notice ]
+						.concat( isModule ? moduleFields( props ) : [] )
+						.concat( formFields( props ) )
+				)
+			);
+		} else if ( isModule ) {
+			tag = 'section';
+			body = el(
+				'div',
+				{ className: 'container-fluid' },
+				el(
+					'div',
+					{ className: 'row' },
+					header( attributes ),
+					el.apply(
+						null,
+						[ 'div', { className: 'col-12' } ].concat(
+							formPreview( attributes, name, notice )
+						)
+					)
+				)
 			);
 		} else {
-			body = el(
-				components.Placeholder,
-				{
-					icon: 'feedback',
-					label:
-						isModule && attributes.heading
-							? attributes.heading
-							: name,
-					instructions:
-						isModule && attributes.hideHeading
-							? __(
-									'The heading is hidden on the page and read by screen readers.',
-									'uamswp-embedded-forms'
-							  )
-							: null,
-				},
-				el( 'code', { style: { wordBreak: 'break-all' } }, url ),
-				notice
+			body = el.apply(
+				null,
+				[ Fragment, null ].concat(
+					formPreview( attributes, name, notice )
+				)
 			);
 		}
 
 		return el(
 			Fragment,
 			null,
+			toolbar,
 			inspector,
-			el( 'div', blockProps, url ? null : notice, body )
+			el( tag, blockProps, body )
 		);
 	}
 
 	function save() {
 		return null;
 	}
+
+	// The theme merges a UAMS Section's allow list into the marketing template's
+	// list, so the server cannot keep the inline block inside a section there.
+	wp.hooks.addFilter(
+		'blockEditor.__unstableCanInsertBlockType',
+		'uamswp-embedded-forms/inline-block-placement',
+		function ( canInsert, blockType, rootClientId ) {
+			if (
+				! canInsert ||
+				rootClientId ||
+				blockType.name !== 'uamswp/embedded-form'
+			) {
+				return canInsert;
+			}
+
+			var editor = wp.data.select( 'core/editor' );
+
+			// Without a post editor there is no page template to go by.
+			return (
+				! editor ||
+				editor.getEditedPostAttribute( 'template' ) !==
+					'templates/marketing.php'
+			);
+		}
+	);
 
 	wp.blocks.registerBlockType( 'uamswp/embedded-form', {
 		edit: function ( props ) {

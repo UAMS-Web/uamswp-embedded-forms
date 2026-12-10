@@ -216,7 +216,7 @@ it('prints the form with its nonce, labels and submit button', function (): void
     $html = (string) ob_get_clean();
 
     expect($html)
-        ->toContain('The Embedded Form block only embeds forms from these origins.')
+        ->toContain('The UAMS Embedded Form blocks only embed forms from these origins.')
         ->toContain('>Allowed origins</label>')
         ->toContain('name="nonce-marker"')
         ->toContain('name="submit-marker"')

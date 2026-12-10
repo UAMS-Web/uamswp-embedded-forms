@@ -8,11 +8,11 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T18:02:04+00:00\n"
+"POT-Creation-Date: 2026-12-10T20:09:06+00:00\n"
 "Project-Id-Version: UAMS Embedded Forms 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
 "X-Domain: uamswp-embedded-forms\n"
-"X-Generator: WP-CLI 3.0.1\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: uamswp-embedded-forms.php:4
@@ -45,6 +45,7 @@ msgid "Embedded form"
 msgstr ""
 
 #: includes/Block.php:150
+#: assets/js/editor.js:252
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 
@@ -61,7 +62,7 @@ msgid "Settings saved."
 msgstr ""
 
 #: includes/Settings.php:118
-msgid "The Embedded Form block only embeds forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped."
+msgid "The UAMS Embedded Form blocks only embed forms from these origins. Enter one per line, as a host (forms.example.org) or a URL; only https is accepted, and anything after the host is dropped."
 msgstr ""
 
 #: includes/Settings.php:123
@@ -76,12 +77,7 @@ msgstr ""
 msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
 msgstr ""
 
-#: assets/js/editor.js:60
-msgid "Form"
-msgstr ""
-
 #: assets/js/editor.js:62
-#: assets/js/editor.js:230
 msgid "Form URL"
 msgstr ""
 
@@ -93,79 +89,91 @@ msgstr ""
 msgid "Show the \"Trouble with the form? Open it in a new tab.\" link"
 msgstr ""
 
-#: assets/js/editor.js:100
-msgid "Module"
+#: assets/js/editor.js:99
+msgid "Form"
 msgstr ""
 
-#: assets/js/editor.js:102
+#: assets/js/editor.js:116
 msgid "Module Heading"
 msgstr ""
 
-#: assets/js/editor.js:104
+#: assets/js/editor.js:118
 msgid "Even if this heading is hidden, it is necessary for accessibility."
 msgstr ""
 
-#: assets/js/editor.js:114
+#: assets/js/editor.js:128
 msgid "Hide the Module Heading?"
 msgstr ""
 
-#: assets/js/editor.js:115
+#: assets/js/editor.js:129
 msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
 msgstr ""
 
-#: assets/js/editor.js:126
+#: assets/js/editor.js:140
 msgid "Description"
 msgstr ""
 
-#: assets/js/editor.js:128
+#: assets/js/editor.js:142
 msgid "Optional description. There is a 290 character limit."
 msgstr ""
 
-#: assets/js/editor.js:139
+#: assets/js/editor.js:153
 msgid "Background Color"
 msgstr ""
 
-#: assets/js/editor.js:143
+#: assets/js/editor.js:157
 msgid "Auto"
 msgstr ""
 
-#: assets/js/editor.js:147
+#: assets/js/editor.js:161
 msgid "White"
 msgstr ""
 
-#: assets/js/editor.js:151
+#: assets/js/editor.js:165
 msgid "Gray"
 msgstr ""
 
-#: assets/js/editor.js:180
-msgid "UAMS Embedded Form"
+#: assets/js/editor.js:188
+msgid "Module"
 msgstr ""
 
-#: assets/js/editor.js:181
-msgid "Embedded Form"
+#: assets/js/editor.js:205
+msgid "Nothing shows on the page until the form has an address."
 msgstr ""
 
-#: assets/js/editor.js:196
+#: assets/js/editor.js:210
+msgid "The form shows here on the page."
+msgstr ""
+
+#: assets/js/editor.js:333
+msgid "UAMS Embedded Form (Block)"
+msgstr ""
+
+#: assets/js/editor.js:334
+msgid "UAMS Embedded Form (Inline)"
+msgstr ""
+
+#: assets/js/editor.js:345
+msgid "Switch to preview"
+msgstr ""
+
+#: assets/js/editor.js:346
+msgid "Switch to edit"
+msgstr ""
+
+#: assets/js/editor.js:367
 msgid "Use a full https address for the form."
 msgstr ""
 
 #. translators: %s: the form's origin, such as https://forms.example.org
-#: assets/js/editor.js:207
+#: assets/js/editor.js:378
 #, js-format
 msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
 msgstr ""
 
-#: assets/js/editor.js:224
-msgid "Paste the form's address."
-msgstr ""
-
-#: assets/js/editor.js:252
-msgid "The heading is hidden on the page and read by screen readers."
-msgstr ""
-
 #: blocks/embedded-form-module/block.json
 msgctxt "block title"
-msgid "UAMS Embedded Form"
+msgid "UAMS Embedded Form (Block)"
 msgstr ""
 
 #: blocks/embedded-form-module/block.json
@@ -197,7 +205,7 @@ msgstr ""
 
 #: blocks/embedded-form/block.json
 msgctxt "block title"
-msgid "Embedded Form"
+msgid "UAMS Embedded Form (Inline)"
 msgstr ""
 
 #: blocks/embedded-form/block.json

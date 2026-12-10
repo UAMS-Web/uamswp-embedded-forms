@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The inline Embedded Form block: an iframe that iframe-resizer sizes to the
+ * The UAMS Embedded Form (Inline) block: an iframe that iframe-resizer sizes to the
  * form inside it. This class also registers the scripts both blocks share and
  * the module block (ModuleBlock).
  *
@@ -63,7 +63,7 @@ final class Block
         wp_register_script(
             self::EDITOR_HANDLE,
             $url.'assets/js/editor.js',
-            ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n'],
+            ['wp-blocks', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n'],
             $version,
             ['in_footer' => true]
         );

@@ -23,8 +23,8 @@ final class AllowedBlocks
     /**
      * The blocks a UAMS Section may hold, with the inline block added.
      *
-     * The theme also merges this list into the marketing template's list, so
-     * the inline block can be inserted at the top level of a marketing page too.
+     * The theme also merges this list into the marketing template's list. The
+     * editor script refuses the inline block at the top level of such a page.
      */
     public static function section(mixed $blocks): mixed
     {

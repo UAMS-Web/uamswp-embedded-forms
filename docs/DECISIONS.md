@@ -173,3 +173,15 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** Removing the inline block from the marketing template's list, which would also bar it from a `UAMS Section` on that page. One block with the module fields switched on by context. An ACF block, for the reason given on 2026-12-03.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/42
+
+## 2026-12-10 Block titles and an edit and preview toggle (#49, #50, #51)
+
+**Decision.** The blocks are titled UAMS Embedded Form (Block) and UAMS Embedded Form (Inline); block names are unchanged. Each has a toolbar button that switches between its fields and a preview. The preview prints the published layout with a stand-in where the form goes, so the 2026-12-03 choice that the editor never loads or submits a form stands. The editor script mirrors the module's markup from `includes/ModuleBlock.php`.
+
+**Placement (#51).** The inline block is refused at the top level of a page using `templates/marketing.php`, by an editor filter on `blockEditor.__unstableCanInsertBlockType`. This replaces the 2026-12-10 statement above that it could be inserted there. Blocks already placed are left as they are.
+
+**Why.** The earlier titles did not say which block was for what. The toggle matches the theme's Side-by-Side Image & Text block.
+
+**Rejected.** A preview that loads the real form with clicks turned off, which requests the form whenever a page is edited. A server-rendered preview, which loads the form too and shows nothing for a disallowed address.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/50

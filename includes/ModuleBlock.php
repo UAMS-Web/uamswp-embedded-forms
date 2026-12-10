@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The UAMS Embedded Form block: a landing page module with a heading, a
+ * The UAMS Embedded Form (Block) block: a landing page module with a heading, a
  * description, a background color and a form.
  *
  * The markup follows the `uams-2020` theme's Stacked Image & Text block
