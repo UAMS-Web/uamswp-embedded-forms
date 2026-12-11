@@ -69,7 +69,7 @@ jobs:
   legs:
     needs: [checks]
     if: always()
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/runner-legs.yml@v0.28.1
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/runner-legs.yml@v0.28.2
     permissions:
       contents: read
       actions: read
