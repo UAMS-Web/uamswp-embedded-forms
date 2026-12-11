@@ -178,7 +178,7 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 
 **Decision.** The blocks are titled UAMS Embedded Form (Block) and UAMS Embedded Form (Inline); block names are unchanged. Each has a toolbar button that switches between its fields and a preview. The preview prints the published layout with a stand-in where the form goes, so the 2026-12-03 choice that the editor never loads or submits a form stands. The editor script mirrors the module's markup from `includes/ModuleBlock.php`.
 
-**Placement (#51).** The inline block is refused at the top level of a page using `templates/marketing.php`, by an editor filter on `blockEditor.__unstableCanInsertBlockType`. This replaces the 2026-12-10 statement above that it could be inserted there. Blocks already placed are left as they are.
+**Placement (#51).** The inline block is refused at the top level of a page using `templates/marketing.php`, by an editor filter on `blockEditor.__unstableCanInsertBlockType`. This replaces the 2026-12-10 statement above that it could be inserted there. Blocks already placed are left as they are. Kept on 2026-12-10 although the hook's `__unstable` prefix promises no stability: if it stops working, the block can be inserted at the top level again and nothing else breaks. Rejected for this rule: block.json `ancestor`, which would also bar the inline block from the top level of every other template; no rule; and printing nothing on the server for a top-level block, which would leave the editor offering a block that never shows.
 
 **Why.** The earlier titles did not say which block was for what. The toggle matches the theme's Side-by-Side Image & Text block.
 
