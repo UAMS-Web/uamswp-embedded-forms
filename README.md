@@ -16,12 +16,13 @@ The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the gui
 
 ## Using the blocks
 
-There are two blocks. **Embedded Form** is the form alone, for basic text pages and for the inside of a `UAMS Section`. **UAMS Embedded Form** is a landing page module with its own heading, description and background color, for the Marketing Landing Page template.
+There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for basic text pages and for the inside of a `UAMS Section`. **UAMS Embedded Form (Block)** is a landing page module with its own heading, description and background color, for the Marketing Landing Page template.
 
 1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`.
-2. **Add a block.** Insert **Embedded Form** or **UAMS Embedded Form** and paste the form's address.
-3. **Fill in the module (UAMS Embedded Form only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
+2. **Add a block.** Insert **UAMS Embedded Form (Inline)** or **UAMS Embedded Form (Block)** and paste the form's address.
+3. **Fill in the module (UAMS Embedded Form (Block) only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
 4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form from the start. It is off by default; the link then shows only when the form has not answered after about ten seconds, and goes again if the form answers later.
+5. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
 
 [The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes the two blocks and what the plugin does with the address and the frame.
 

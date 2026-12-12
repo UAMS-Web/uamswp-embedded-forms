@@ -1,4 +1,4 @@
-UAMS Embedded Forms adds two blocks that show a form from an allowed site, in a frame that iframe-resizer sizes to the form: **Embedded Form**, the form alone, and **UAMS Embedded Form**, a landing page module with a heading, a description and a background color.
+UAMS Embedded Forms adds two blocks that show a form from an allowed site, in a frame that iframe-resizer sizes to the form: **UAMS Embedded Form (Inline)**, the form alone, and **UAMS Embedded Form (Block)**, a landing page module with a heading, a description and a background color.
 
 This wiki holds the long-form documentation: the task guides, the reference and troubleshooting. The [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme) keeps the overview, requirements, installation, using the blocks and the development commands.
 

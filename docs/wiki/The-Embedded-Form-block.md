@@ -2,8 +2,12 @@ The plugin has two blocks that share the allowed list, the frame and the fallbac
 
 | Block | For | Fields |
 | --- | --- | --- |
-| **Embedded Form** | Basic text pages and the inside of a `UAMS Section` | Form URL, fallback link |
-| **UAMS Embedded Form** | The Marketing Landing Page template | Module heading, **Hide the Module Heading?**, description, background color, form URL, fallback link |
+| **UAMS Embedded Form (Inline)** | Basic text pages and the inside of a `UAMS Section` | Form URL, fallback link |
+| **UAMS Embedded Form (Block)** | The Marketing Landing Page template | Module heading, **Hide the Module Heading?**, description, background color, form URL, fallback link |
+
+## In the editor
+
+A block with no form address opens on its fields; one with an address opens on a preview. The toolbar button, **Switch to edit** or **Switch to preview**, moves between them. The preview shows the heading, description, background color and fallback link as published, with a box holding the form's address where the form goes. The editor never loads or submits the form. The sidebar panels hold the same fields in both views.
 
 ## Allowed origins
 
@@ -15,11 +19,11 @@ The markup follows the theme's Stacked Image & Text block, with the form where t
 
 ## Where each block can be inserted
 
-The plugin adds **Embedded Form** to the blocks a `UAMS Section` may hold, and **UAMS Embedded Form** to the blocks allowed on a page using the Marketing Landing Page template. The theme merges the section's list into that template's list, so **Embedded Form** can also be inserted at the top level of a marketing page.
+The plugin adds **UAMS Embedded Form (Inline)** to the blocks a `UAMS Section` may hold, and **UAMS Embedded Form (Block)** to the blocks allowed on a page using the Marketing Landing Page template. On such a page, **UAMS Embedded Form (Inline)** goes inside a `UAMS Section` and is not offered at the top level. On pages with other templates it can be inserted at the top level.
 
 ## Blocks saved before 0.3.0
 
-The **Embedded Form** block had a heading, a heading level and **Hide the Module Heading?**. A saved block keeps its form address and fallback link setting and no longer prints the heading.
+The **UAMS Embedded Form (Inline)** block had a heading, a heading level and **Hide the Module Heading?**. A saved block keeps its form address and fallback link setting and no longer prints the heading.
 
 ## The fallback link
 

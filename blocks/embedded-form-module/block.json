@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "uamswp/embedded-form-module",
 	"version": "0.2.0",
-	"title": "UAMS Embedded Form",
+	"title": "UAMS Embedded Form (Block)",
 	"category": "embed",
 	"icon": "feedback",
 	"description": "A landing page module with a heading, a description and a form from an allowed site.",
@@ -50,5 +50,6 @@
 	},
 	"editorScript": "uamswp-embedded-forms-editor",
 	"viewScript": "uamswp-embedded-forms-view",
-	"style": ["file:../embedded-form/style.css", "file:./style.css"]
+	"style": ["file:../embedded-form/style.css", "file:./style.css"],
+	"editorStyle": "file:../embedded-form/editor.css"
 }

@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "uamswp/embedded-form",
 	"version": "0.2.0",
-	"title": "Embedded Form",
+	"title": "UAMS Embedded Form (Inline)",
 	"category": "embed",
 	"icon": "feedback",
 	"description": "Embed a form from an allowed site. A form that answers is sized to fit; one that does not scrolls, with a link to open it.",
@@ -32,5 +32,6 @@
 	},
 	"editorScript": "uamswp-embedded-forms-editor",
 	"viewScript": "uamswp-embedded-forms-view",
-	"style": "file:./style.css"
+	"style": "file:./style.css",
+	"editorStyle": "file:./editor.css"
 }
