@@ -61,13 +61,19 @@
 	 * @return {Object} The field.
 	 */
 	function field( props, canvas, config ) {
-		var value = props.attributes[ config.name ] || '';
+		var value = props.attributes[ config.name ];
+
+		// A typed 0 stays in its field: only a missing value shows as empty.
+		if ( value === undefined || value === null ) {
+			value = '';
+		}
+
 		var change = function ( next ) {
 			var update = {};
 
-			// A number is saved as one; an emptied field saves nothing.
+			// A number is saved as typed; an emptied field saves nothing.
 			if ( config.type === 'number' ) {
-				next = next === '' ? undefined : parseInt( next, 10 );
+				next = next === '' ? undefined : Number( next );
 			}
 
 			update[ config.name ] = next;

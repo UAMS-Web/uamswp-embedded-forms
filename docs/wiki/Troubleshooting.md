@@ -94,7 +94,7 @@ Nothing of the form shows in its frame. The browser console may say that the fra
 
 ## A form's frame stays one screen tall
 
-The form shows, but its frame does not grow to fit it and scrolls instead. The browser console may say that the frame has not responded.
+The form shows, but its frame does not grow to fit it and scrolls instead. A block with a [starting height](The-Embedded-Form-block.md#the-starting-height) keeps that height in place of one screen. The browser console may say that the frame has not responded.
 
 **Cause:** the form's page did not answer iframe-resizer: it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), or the form's address redirects to another origin, so the reply is ignored. The plugin's scripts not running (JavaScript off or blocked) looks the same, and then no hidden link appears.
 
