@@ -526,6 +526,32 @@
 		return null;
 	}
 
+	// The editor caches what can be inserted until the block editor's own state
+	// changes, and the page template is not part of that state. A fresh copy of
+	// the allowed list on a template change gets the placement rule asked again.
+	var lastTemplate;
+
+	wp.data.subscribe( function () {
+		var editor = wp.data.select( 'core/editor' );
+		var template = editor && editor.getEditedPostAttribute( 'template' );
+
+		if ( template === lastTemplate ) {
+			return;
+		}
+
+		lastTemplate = template;
+
+		var allowed = wp.data
+			.select( 'core/block-editor' )
+			.getSettings().allowedBlockTypes;
+
+		if ( Array.isArray( allowed ) ) {
+			wp.data
+				.dispatch( 'core/block-editor' )
+				.updateSettings( { allowedBlockTypes: allowed.slice() } );
+		}
+	} );
+
 	// The theme merges a UAMS Section's allow list into the marketing template's
 	// list, so the server cannot keep the inline block inside a section there.
 	wp.hooks.addFilter(
