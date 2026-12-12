@@ -61,9 +61,21 @@
 	 * @return {Object} The field.
 	 */
 	function field( props, canvas, config ) {
-		var value = props.attributes[ config.name ] || '';
+		var value = props.attributes[ config.name ];
+
+		// A typed 0 stays in its field: only a missing value shows as empty.
+		if ( value === undefined || value === null ) {
+			value = '';
+		}
+
 		var change = function ( next ) {
 			var update = {};
+
+			// A number is saved as typed; an emptied field saves nothing.
+			if ( config.type === 'number' ) {
+				next = next === '' ? undefined : Number( next );
+			}
+
 			update[ config.name ] = next;
 			props.setAttributes( update );
 		};
@@ -80,7 +92,12 @@
 			return el( Control, {
 				label: config.label,
 				help: config.help,
-				type: config.type === 'url' ? 'url' : undefined,
+				type:
+					config.type === 'url' || config.type === 'number'
+						? config.type
+						: undefined,
+				min: config.min,
+				max: config.max,
 				value: value,
 				options: config.options,
 				maxLength: config.maxLength,
@@ -95,6 +112,8 @@
 			className: 'uamswp-embedded-form-field__input',
 			value: value,
 			maxLength: config.maxLength,
+			min: config.min,
+			max: config.max,
 			'aria-describedby': config.help ? id + '-help' : undefined,
 			onChange: function ( event ) {
 				change( event.target.value );
@@ -160,6 +179,20 @@
 				label: __( 'Form URL', 'uamswp-embedded-forms' ),
 				help: __(
 					'The plugin adds "embedded" to the address; any other query string (tracking tags and the like) is kept.',
+					'uamswp-embedded-forms'
+				),
+			} ),
+			field( props, canvas, {
+				name: 'startingHeight',
+				type: 'number',
+				min: 200,
+				max: 5000,
+				label: __(
+					'Starting height (pixels)',
+					'uamswp-embedded-forms'
+				),
+				help: __(
+					'From 200 to 5000. Empty, the frame starts one screen tall. A form that answers is sized to fit whatever this says, so it matters most for a form that never answers.',
 					'uamswp-embedded-forms'
 				),
 			} ),

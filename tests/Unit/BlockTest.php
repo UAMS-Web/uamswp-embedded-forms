@@ -106,3 +106,35 @@ it('renders a block saved before the split: no heading, the same form and link s
     expect($html)->not->toContain('Referral form');
     expect(str_contains($html, 'class="uamswp-embedded-form__fallback" hidden>'))->toBe(! $link);
 })->with([true, false]);
+
+it('starts the frame at a height within bounds, in both blocks', function (mixed $height, int $pixels): void {
+    $attributes = ['url' => 'https://forms.example.org/f', 'startingHeight' => $height];
+    $style = ' data-origin="https://forms.example.org" style="height: '.$pixels.'px;"></iframe>';
+
+    expect(Block::render($attributes))->toContain($style);
+    expect(ModuleBlock::render($attributes))->toContain($style);
+})->with([
+    'the lowest' => [200, 200],
+    'in between' => [640, 640],
+    'the highest' => [5000, 5000],
+    'digits as text' => ['640', 640],
+]);
+
+it('leaves the frame to the stylesheet with no height or an unusable one', function (array $height): void {
+    $attributes = ['url' => 'https://forms.example.org/f'] + $height;
+    $frame = ' data-origin="https://forms.example.org"></iframe>';
+
+    expect(Block::render($attributes))->toContain($frame);
+    expect(ModuleBlock::render($attributes))->toContain($frame);
+})->with([
+    'not set' => [[]],
+    'below the lowest' => [['startingHeight' => 199]],
+    'above the highest' => [['startingHeight' => 5001]],
+    'zero' => [['startingHeight' => 0]],
+    'negative' => [['startingHeight' => -600]],
+    'a fraction' => [['startingHeight' => 600.5]],
+    'a unit' => [['startingHeight' => '600px']],
+    'markup' => [['startingHeight' => '600;" onload="alert(1)']],
+    'true' => [['startingHeight' => true]],
+    'a list' => [['startingHeight' => [600]]],
+]);

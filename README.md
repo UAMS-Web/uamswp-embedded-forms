@@ -22,7 +22,8 @@ There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for bas
 2. **Add a block.** Insert **UAMS Embedded Form (Inline)** or **UAMS Embedded Form (Block)** and paste the form's address.
 3. **Fill in the module (UAMS Embedded Form (Block) only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
 4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form from the start. It is off by default; the link then shows only when the form has not answered after about ten seconds, and goes again if the form answers later.
-5. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
+5. **Set the starting height if wanted.** **Starting height (pixels)**, from 200 to 5000, is how tall the frame is before the form answers. Empty, it is one screen tall. A form that answers is sized to fit whatever this says, so it matters most for a form that never answers.
+6. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
 
 [The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes the two blocks and what the plugin does with the address and the frame.
 
@@ -31,7 +32,7 @@ There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for bas
 - iframe-resizer's child script (`@iframe-resizer/child`, version 5), loaded on the form's pages.
 - A `Content-Security-Policy: frame-ancestors` (or equivalent) that allows the embedding site.
 
-The form shows only if its site allows the embedding site to frame it. The script is what sizes the frame. Where it cannot be added, as on a hosted form service, the frame stays one screen tall and scrolls, and the fallback link appears after about ten seconds. [What a visitor sees](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/What-a-visitor-sees) lists each case.
+The form shows only if its site allows the embedding site to frame it. The script is what sizes the frame. Where it cannot be added, as on a hosted form service, the frame keeps its starting height (one screen, unless the block sets another) and scrolls, and the fallback link appears after about ten seconds. [What a visitor sees](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/What-a-visitor-sees) lists each case.
 
 [File layout](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/File-layout) lists where each part of the plugin lives.
 

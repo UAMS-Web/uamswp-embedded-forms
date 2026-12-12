@@ -35,6 +35,9 @@
 			"type": "boolean",
 			"default": false
 		},
+		"startingHeight": {
+			"type": "integer"
+		},
 		"align": {
 			"type": "string",
 			"default": "full"
