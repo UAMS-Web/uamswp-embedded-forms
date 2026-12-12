@@ -7,6 +7,8 @@ One entry per symptom, as you meet it: the message or behavior, its cause, and t
 - [A file the plugin needs is missing after a WP Pusher install](#a-file-the-plugin-needs-is-missing-after-a-wp-pusher-install)
 - [The plugin requires PHP 8.2 or newer and has not loaded](#the-plugin-requires-php-82-or-newer-and-has-not-loaded)
 - [No Version header in uamswp-embedded-forms.php](#no-version-header-in-uamswp-embedded-formsphp)
+- [A form's frame is empty, or shows a broken-page picture](#a-forms-frame-is-empty-or-shows-a-broken-page-picture)
+- [A form's frame stays one screen tall](#a-forms-frame-stays-one-screen-tall)
 - [Fixed](#fixed)
 
 ## Refusing to run: the Integration suite's own Composer setup is not installed
@@ -81,6 +83,22 @@ An administrator sees the notice `UAMS Embedded Forms requires PHP 8.2 or newer 
 **Cause:** `scripts/build-zip.mjs` names the ZIP from the main file's `Version` header when no `--version` is passed, and the header has no `Version:` line.
 
 **Fix:** restore the `Version:` line in the plugin header. [Cutting a release](Cutting-a-release.md) covers where the number is written.
+
+## A form's frame is empty, or shows a broken-page picture
+
+Nothing of the form shows in its frame. The browser console may say that the frame has not responded.
+
+**Cause:** usually the form's site does not let this site frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser refuses to show the page. A form site that cannot be reached looks the same.
+
+**Fix:** ask whoever controls the form's page to allow this site to frame it. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
+
+## A form's frame stays one screen tall
+
+The form shows, but its frame does not grow to fit it and scrolls instead. The browser console may say that the frame has not responded.
+
+**Cause:** the form's page did not answer iframe-resizer: it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), or the form's address redirects to another origin, so the reply is ignored. The plugin's scripts not running (JavaScript off or blocked) looks the same, and then no hidden link appears.
+
+**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask whoever controls the form's page to load the child script. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds; checking it on the block shows it from the start. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
 
 ## Fixed
 

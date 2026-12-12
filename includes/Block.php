@@ -86,8 +86,7 @@ final class Block
     }
 
     /**
-     * The inline block's markup: the form and, when asked for, the fallback
-     * link. Nothing when its URL is missing or not from an allowed origin.
+     * The inline block's markup: the form and its fallback link. Nothing when its URL is missing or not from an allowed origin.
      *
      * A block saved before 0.3.0 still carries `heading`, `headingLevel` and
      * `hideHeading`; they are ignored.
@@ -119,9 +118,10 @@ final class Block
     }
 
     /**
-     * The iframe and, when the block asks for it, the fallback link: what both
-     * blocks put around their own markup. Empty when the URL is missing or not
-     * from an allowed origin.
+     * The iframe and the fallback link: what both blocks put around their own
+     * markup. Unless the block asks for the link, it is printed hidden, for
+     * view.js to show when the form does not answer. Empty when the URL is
+     * missing or not from an allowed origin.
      *
      * @param  array<string, mixed>  $attributes
      * @param  string  $title  The frame's starting title.
@@ -135,22 +135,22 @@ final class Block
             return '';
         }
 
+        $id = wp_unique_id('uamswp-embedded-form-');
+
         $html = sprintf(
             '<iframe id="%1$s" class="uamswp-embedded-form__frame" src="%2$s" title="%3$s" data-uamswp-embedded-form data-origin="%4$s"></iframe>',
-            esc_attr(wp_unique_id('uamswp-embedded-form-')),
+            esc_attr($id),
             esc_url(Origins::embed_url($url)),
             esc_attr($title),
             esc_attr($origin)
         );
 
-        if (! empty($attributes['showFallbackLink'])) {
-            $html .= sprintf(
-                '<p class="uamswp-embedded-form__fallback"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
-                esc_url($url),
-                esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
-            );
-        }
-
-        return $html;
+        return $html.sprintf(
+            '<p id="%1$s-fallback" class="uamswp-embedded-form__fallback"%2$s><a href="%3$s" target="_blank" rel="noopener">%4$s</a></p>',
+            esc_attr($id),
+            empty($attributes['showFallbackLink']) ? ' hidden' : '',
+            esc_url($url),
+            esc_html__('Trouble with the form? Open it in a new tab.', 'uamswp-embedded-forms')
+        );
     }
 }

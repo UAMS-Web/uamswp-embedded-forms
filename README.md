@@ -1,6 +1,6 @@
 # UAMS Embedded Forms
 
-A WordPress plugin that embeds forms from allowed sites with two blocks. The frame is sized to the form by [iframe-resizer](https://iframe-resizer.com), so the page never shows a second scroll bar or a cut-off form. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
+A WordPress plugin that embeds forms from allowed sites with two blocks. A form whose page answers [iframe-resizer](https://iframe-resizer.com) is sized to fit, with no second scroll bar. One that does not answer shows in a frame that scrolls, with a link to open it in a new tab. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
 
 The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the guides, the reference and troubleshooting.
 
@@ -21,7 +21,7 @@ There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for bas
 1. **Allow the form's origin.** Under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site), add the form site's origin, one per line: `https://forms.example.org`.
 2. **Add a block.** Insert **UAMS Embedded Form (Inline)** or **UAMS Embedded Form (Block)** and paste the form's address.
 3. **Fill in the module (UAMS Embedded Form (Block) only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
-4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form. It is off by default.
+4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form from the start. It is off by default; the link then shows only when the form has not answered after about ten seconds, and goes again if the form answers later.
 5. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
 
 [The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes the two blocks and what the plugin does with the address and the frame.
@@ -30,6 +30,8 @@ There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for bas
 
 - iframe-resizer's child script (`@iframe-resizer/child`, version 5), loaded on the form's pages.
 - A `Content-Security-Policy: frame-ancestors` (or equivalent) that allows the embedding site.
+
+The form shows only if its site allows the embedding site to frame it. The script is what sizes the frame. Where it cannot be added, as on a hosted form service, the frame stays one screen tall and scrolls, and the fallback link appears after about ten seconds. [What a visitor sees](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/What-a-visitor-sees) lists each case.
 
 [File layout](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/File-layout) lists where each part of the plugin lives.
 

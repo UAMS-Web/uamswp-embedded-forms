@@ -18,6 +18,7 @@
 **Reference**
 
 - [The Embedded Form block](The-Embedded-Form-block.md)
+- [What a visitor sees](What-a-visitor-sees.md)
 - [File layout](File-layout.md)
 - [Continuous integration](Continuous-integration.md)
 - [README](https://github.com/UAMS-Web/uamswp-embedded-forms#readme)

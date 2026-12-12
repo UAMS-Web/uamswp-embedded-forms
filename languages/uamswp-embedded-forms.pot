@@ -210,7 +210,7 @@ msgstr ""
 
 #: blocks/embedded-form/block.json
 msgctxt "block description"
-msgid "Embed a form from an allowed site. The frame grows to fit the form."
+msgid "Embed a form from an allowed site. A form that answers is sized to fit; one that does not scrolls, with a link to open it."
 msgstr ""
 
 #: blocks/embedded-form/block.json
