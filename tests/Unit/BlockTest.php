@@ -67,17 +67,17 @@ it('renders the frame and the fallback link', function (): void {
         ->toContain('src="https://forms.example.org/referral?utm_source=web&embedded"')
         ->toContain('title="Embedded form"')
         ->toContain('data-origin="https://forms.example.org"')
-        ->toContain('</iframe><p class="uamswp-embedded-form__fallback"><a href="https://forms.example.org/referral?utm_source=web" ')
+        ->toContain('</iframe><p id="uamswp-embedded-form-1-fallback" class="uamswp-embedded-form__fallback"><a href="https://forms.example.org/referral?utm_source=web" ')
         ->toContain('Trouble with the form? Open it in a new tab.')
         ->toEndWith('</p></div>');
 });
 
-it('leaves the fallback link out unless the block asks for it', function (array $attributes): void {
+it('prints the fallback link hidden unless the block asks for it', function (array $attributes): void {
     $html = Block::render(['url' => 'https://forms.example.org/f'] + $attributes);
 
-    expect($html)->toEndWith('</iframe></div>');
-    expect($html)->not->toContain('uamswp-embedded-form__fallback');
-    expect($html)->not->toContain('Trouble with the form?');
+    expect($html)
+        ->toMatch('/<iframe id="(uamswp-embedded-form-\d+)" [^>]*><\/iframe><p id="\1-fallback" class="uamswp-embedded-form__fallback" hidden><a href="https:\/\/forms\.example\.org\/f" /')
+        ->toContain('Trouble with the form? Open it in a new tab.');
 })->with([
     'not set' => [[]],
     'false' => [['showFallbackLink' => false]],
@@ -104,5 +104,5 @@ it('renders a block saved before the split: no heading, the same form and link s
     expect($html)->toContain('src="https://forms.example.org/f?embedded"');
     expect($html)->not->toContain('<h');
     expect($html)->not->toContain('Referral form');
-    expect(str_contains($html, 'uamswp-embedded-form__fallback'))->toBe($link);
+    expect(str_contains($html, 'class="uamswp-embedded-form__fallback" hidden>'))->toBe(! $link);
 })->with([true, false]);

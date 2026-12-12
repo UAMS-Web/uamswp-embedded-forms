@@ -23,7 +23,9 @@ The **Embedded Form** block had a heading, a heading level and **Hide the Module
 
 ## The fallback link
 
-Since v0.2.0. With **Show the "Trouble with the form? Open it in a new tab." link** checked, that link prints under the form and opens the form's own address in a new tab. It is unchecked by default, and blocks saved under v0.1.0 take the default, so they no longer show the link.
+Since v0.2.0. With **Show the "Trouble with the form? Open it in a new tab." link** checked, that link prints under the form and opens the form's own address in a new tab. It is unchecked by default, and blocks saved under v0.1.0 take the default.
+
+With the box unchecked, the link still shows by itself when the form has not answered iframe-resizer after about ten seconds: the form's site does not allow framing, or its page does not load the child script. An answer that arrives later hides it again. Only the form's first answer is waited for, so a later step that goes silent or is refused does not bring the link.
 
 ## The frame's title
 

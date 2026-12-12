@@ -89,7 +89,7 @@ A form's frame does not grow to fit the form, or holds only the browser's broken
 
 **Cause:** the form's page did not answer iframe-resizer. The usual reasons are three. The form's page does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), so the frame keeps its starting height and scrolls. The form's address redirects to another origin, so the reply is ignored and the frame behaves the same way. Or the form's site does not allow this site to frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser shows nothing of the form.
 
-**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask the team that runs the form's site to load the child script and to allow this site to frame the form. Until then, check **Show the "Trouble with the form? Open it in a new tab." link** on the block.
+**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask the team that runs the form's site to load the child script and to allow this site to frame the form. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds; checking it on the block shows it from the start.
 
 ## Fixed
 

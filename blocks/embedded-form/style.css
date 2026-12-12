@@ -12,3 +12,8 @@
 	margin-top: 0.5rem;
 	font-size: 0.875rem;
 }
+
+/* A theme's paragraph styles must not show a link that is waiting. */
+.uamswp-embedded-form__fallback[hidden] {
+	display: none;
+}
