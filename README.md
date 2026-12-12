@@ -30,6 +30,8 @@ There are two blocks. **Embedded Form** is the form alone, for basic text pages 
 - iframe-resizer's child script (`@iframe-resizer/child`, version 5), loaded on the form's pages.
 - A `Content-Security-Policy: frame-ancestors` (or equivalent) that allows the embedding site.
 
+The form shows only if its site allows the embedding site to frame it. The script is what sizes the frame. Where it cannot be added, as on a hosted form service, the frame stays one screen tall and scrolls, and the fallback link appears after about ten seconds. [What a visitor sees](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/What-a-visitor-sees) lists each case.
+
 [File layout](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/File-layout) lists where each part of the plugin lives.
 
 ## Develop

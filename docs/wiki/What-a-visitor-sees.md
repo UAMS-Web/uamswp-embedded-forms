@@ -42,6 +42,12 @@ Chrome presents it as a replacement for scripts that send the size with `postMes
 
 Sources: MDN on [`Window.requestResize()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestResize) and [responsive iframe sizing](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#responsive_iframe_sizing), Chrome on [responsive iframes](https://developer.chrome.com/blog/responsive-iframes) and [Chrome 154](https://developer.chrome.com/blog/new-in-chrome-154), and the [CSS Box Sizing Level 4 draft](https://drafts.csswg.org/css-sizing-4/).
 
+## A form on a hosted service
+
+A form can live on a hosted form service whose pages nobody who uses this plugin controls. For such a form neither the child script nor the meta tag may be possible to add, the service alone sets the framing policy, and there may be nobody to ask.
+
+For these forms the rows with no child script are the lasting behavior, not a fault to fix: a frame one screen tall that scrolls, and the fallback link after about ten seconds without an answer. Check the block's fallback link checkbox to show the link from the start. Whether a given service allows framing at all has to be checked against that service; this page cannot say.
+
 ## What a form's page must provide
 
 Whoever controls the form's page (the same organization, another team or an outside vendor, and it can change over time) has to do this, in this order:
