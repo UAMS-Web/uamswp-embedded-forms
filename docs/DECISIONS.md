@@ -173,3 +173,13 @@ Entries run oldest first, so a new entry is appended to the end of the file. Eve
 **Rejected.** Removing the inline block from the marketing template's list, which would also bar it from a `UAMS Section` on that page. One block with the module fields switched on by context. An ACF block, for the reason given on 2026-12-03.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/42
+
+## 2026-12-11 Show the fallback link when a form does not answer (#61)
+
+**Decision.** A page shows the **Trouble with the form? Open it in a new tab.** link by itself after about ten seconds without a reply from the form, even with the block's checkbox unchecked. A late reply hides it again. The build is #62.
+
+**Why.** A form that the browser refuses to frame, or that never answers iframe-resizer, otherwise leaves the visitor with a broken box and no other way through. A form that answers in time looks as before, and nothing is needed from the form's site. This narrows the 2026-12-03 choice of #26: an unchecked box no longer means the link never shows.
+
+**Rejected.** Keeping the link opt-in only, which leaves the visitor to a blocked form with only the broken box. Hiding the block, which takes away any way to reach the form and would make a slow form disappear.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-embedded-forms/issues/61
