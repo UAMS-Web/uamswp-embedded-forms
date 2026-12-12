@@ -319,7 +319,8 @@
 
 	/**
 	 * The form's part of the preview: the stand-in and, when asked for, the
-	 * fallback link, which does nothing in the editor.
+	 * fallback link, which does nothing in the editor. As on the page, there is
+	 * no link without an address that can show a form.
 	 *
 	 * @param {Object}      attributes The block's attributes.
 	 * @param {string}      name       The block's title.
@@ -333,7 +334,7 @@
 				{ key: 'form' },
 				standIn( name, attributes.url || '', notice )
 			),
-			attributes.showFallbackLink
+			attributes.showFallbackLink && attributes.url && ! notice
 				? el(
 						'p',
 						{
