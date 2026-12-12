@@ -214,18 +214,28 @@
 					'uamswp-embedded-forms'
 				),
 			} ),
-			el( components.ToggleControl, {
-				label: __( 'Hide the Module Heading?', 'uamswp-embedded-forms' ),
-				help: __(
-					'The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page.',
-					'uamswp-embedded-forms'
-				),
-				checked: !! attributes.hideHeading,
-				onChange: function ( value ) {
-					setAttributes( { hideHeading: value } );
+			// The edit view spaces it like the other fields.
+			el(
+				'div',
+				{
+					key: 'hideHeading',
+					className: canvas
+						? 'uamswp-embedded-form-field'
+						: undefined,
 				},
-				__nextHasNoMarginBottom: true,
-			} ),
+				el( components.ToggleControl, {
+					label: __( 'Hide the Module Heading?', 'uamswp-embedded-forms' ),
+					help: __(
+						'The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page.',
+						'uamswp-embedded-forms'
+					),
+					checked: !! attributes.hideHeading,
+					onChange: function ( value ) {
+						setAttributes( { hideHeading: value } );
+					},
+					__nextHasNoMarginBottom: true,
+				} )
+			),
 			field( props, canvas, {
 				name: 'description',
 				type: 'textarea',
@@ -424,7 +434,8 @@
 				components.ToolbarGroup,
 				null,
 				el( components.ToolbarButton, {
-					icon: isEditing ? 'visibility' : 'edit',
+					// The icons of the theme's ACF blocks.
+					icon: isEditing ? 'welcome-view-site' : 'edit',
 					label: isEditing
 						? __( 'Switch to preview', 'uamswp-embedded-forms' )
 						: __( 'Switch to edit', 'uamswp-embedded-forms' ),
