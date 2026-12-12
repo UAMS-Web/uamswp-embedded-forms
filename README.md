@@ -1,6 +1,6 @@
 # UAMS Embedded Forms
 
-A WordPress plugin that embeds forms from allowed sites with two blocks. The frame is sized to the form by [iframe-resizer](https://iframe-resizer.com), so the page never shows a second scroll bar or a cut-off form. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
+A WordPress plugin that embeds forms from allowed sites with two blocks. A form whose page answers [iframe-resizer](https://iframe-resizer.com) is sized to fit, with no second scroll bar. One that does not answer shows in a frame that scrolls, with a link to open it in a new tab. Built from [`UAMS-Web/wordpress-plugin-template`](https://github.com/UAMS-Web/wordpress-plugin-template) and runs alongside the `uams-2020` theme.
 
 The [wiki](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki) holds the guides, the reference and troubleshooting.
 
@@ -29,6 +29,8 @@ There are two blocks. **Embedded Form** is the form alone, for basic text pages 
 
 - iframe-resizer's child script (`@iframe-resizer/child`, version 5), loaded on the form's pages.
 - A `Content-Security-Policy: frame-ancestors` (or equivalent) that allows the embedding site.
+
+The form shows only if its site allows the embedding site to frame it. The script is what sizes the frame. Where it cannot be added, as on a hosted form service, the frame stays one screen tall and scrolls, and the fallback link appears after about ten seconds. [What a visitor sees](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/What-a-visitor-sees) lists each case.
 
 [File layout](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/File-layout) lists where each part of the plugin lives.
 
