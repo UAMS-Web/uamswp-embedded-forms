@@ -7,6 +7,7 @@ One entry per symptom, as you meet it: the message or behavior, its cause, and t
 - [A file the plugin needs is missing after a WP Pusher install](#a-file-the-plugin-needs-is-missing-after-a-wp-pusher-install)
 - [The plugin requires PHP 8.2 or newer and has not loaded](#the-plugin-requires-php-82-or-newer-and-has-not-loaded)
 - [No Version header in uamswp-embedded-forms.php](#no-version-header-in-uamswp-embedded-formsphp)
+- [A form stays one screen tall, or shows a broken box](#a-form-stays-one-screen-tall-or-shows-a-broken-box)
 - [Fixed](#fixed)
 
 ## Refusing to run: the Integration suite's own Composer setup is not installed
@@ -81,6 +82,14 @@ An administrator sees the notice `UAMS Embedded Forms requires PHP 8.2 or newer 
 **Cause:** `scripts/build-zip.mjs` names the ZIP from the main file's `Version` header when no `--version` is passed, and the header has no `Version:` line.
 
 **Fix:** restore the `Version:` line in the plugin header. [Cutting a release](Cutting-a-release.md) covers where the number is written.
+
+## A form stays one screen tall, or shows a broken box
+
+A form's frame does not grow to fit the form, or holds only the browser's broken-page picture. The browser console may say that the frame has not responded.
+
+**Cause:** the form's page did not answer iframe-resizer. Either it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), so the frame keeps its starting height and scrolls, or the form's site does not allow this site to frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser shows nothing of the form.
+
+**Fix:** ask the team that runs the form's site to load the child script and to allow this site to frame the form. Until then, check **Show the "Trouble with the form? Open it in a new tab." link** on the block.
 
 ## Fixed
 
