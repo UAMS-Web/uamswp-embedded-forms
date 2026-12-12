@@ -18,12 +18,6 @@ defined('ABSPATH') || exit;
 
 final class Block
 {
-    /** The lowest starting height a block may set for its frame, in pixels. */
-    public const MIN_STARTING_HEIGHT = 200;
-
-    /** The highest starting height a block may set for its frame, in pixels. */
-    public const MAX_STARTING_HEIGHT = 5000;
-
     /** The block's name, as in block.json. */
     public const NAME = 'uamswp/embedded-form';
 
@@ -147,7 +141,7 @@ final class Block
 
         $id = wp_unique_id('uamswp-embedded-form-');
         $height = filter_var($attributes['startingHeight'] ?? null, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => self::MIN_STARTING_HEIGHT, 'max_range' => self::MAX_STARTING_HEIGHT],
+            'options' => ['min_range' => 200, 'max_range' => 5000],
         ]);
 
         $html = sprintf(
