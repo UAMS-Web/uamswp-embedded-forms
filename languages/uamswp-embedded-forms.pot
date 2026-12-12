@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: UAMS Embedded Forms 0.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/uamswp-embedded-forms\n"
+"Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T03:13:47+00:00\n"
+"POT-Creation-Date: 2026-12-12T03:54:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: uamswp-embedded-forms\n"
@@ -39,13 +39,13 @@ msgstr ""
 msgid "https://communications.uams.edu/web/"
 msgstr ""
 
-#: includes/Block.php:104
+#: includes/Block.php:98
 #: includes/ModuleBlock.php:33
 msgid "Embedded form"
 msgstr ""
 
-#: includes/Block.php:167
-#: assets/js/editor.js:363
+#: includes/Block.php:161
+#: assets/js/editor.js:374
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 
@@ -109,72 +109,72 @@ msgstr ""
 msgid "Even if this heading is hidden, it is necessary for accessibility."
 msgstr ""
 
-#: assets/js/editor.js:245
+#: assets/js/editor.js:254
 msgid "Hide the Module Heading?"
 msgstr ""
 
-#: assets/js/editor.js:246
+#: assets/js/editor.js:255
 msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
 msgstr ""
 
-#: assets/js/editor.js:259
+#: assets/js/editor.js:269
 msgid "Description"
 msgstr ""
 
-#: assets/js/editor.js:260
+#: assets/js/editor.js:270
 msgid "Optional description. There is a 290 character limit."
 msgstr ""
 
-#: assets/js/editor.js:269
+#: assets/js/editor.js:279
 msgid "Background Color"
 msgstr ""
 
-#: assets/js/editor.js:272
+#: assets/js/editor.js:282
 msgid "Auto"
 msgstr ""
 
-#: assets/js/editor.js:276
+#: assets/js/editor.js:286
 msgid "White"
 msgstr ""
 
-#: assets/js/editor.js:280
+#: assets/js/editor.js:290
 msgid "Gray"
 msgstr ""
 
-#: assets/js/editor.js:299
+#: assets/js/editor.js:309
 msgid "Module"
 msgstr ""
 
-#: assets/js/editor.js:316
+#: assets/js/editor.js:326
 msgid "Nothing shows on the page until the form has an address."
 msgstr ""
 
-#: assets/js/editor.js:321
+#: assets/js/editor.js:331
 msgid "The form shows here on the page."
 msgstr ""
 
-#: assets/js/editor.js:444
+#: assets/js/editor.js:455
 msgid "UAMS Embedded Form (Block)"
 msgstr ""
 
-#: assets/js/editor.js:445
+#: assets/js/editor.js:456
 msgid "UAMS Embedded Form (Inline)"
 msgstr ""
 
-#: assets/js/editor.js:456
+#: assets/js/editor.js:468
 msgid "Switch to preview"
 msgstr ""
 
-#: assets/js/editor.js:457
+#: assets/js/editor.js:469
 msgid "Switch to edit"
 msgstr ""
 
-#: assets/js/editor.js:478
+#: assets/js/editor.js:490
 msgid "Use a full https address for the form."
 msgstr ""
 
 #. translators: %s: the form's origin, such as https://forms.example.org
-#: assets/js/editor.js:489
+#: assets/js/editor.js:501
 #, js-format
 msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
 msgstr ""
