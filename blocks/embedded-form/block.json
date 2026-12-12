@@ -6,7 +6,7 @@
 	"title": "Embedded Form",
 	"category": "embed",
 	"icon": "feedback",
-	"description": "Embed a form from an allowed site. The frame grows to fit the form.",
+	"description": "Embed a form from an allowed site. A form that answers is sized to fit; one that does not scrolls, with a link to open it.",
 	"keywords": ["form", "iframe", "embed", "referral"],
 	"textdomain": "uamswp-embedded-forms",
 	"attributes": {
