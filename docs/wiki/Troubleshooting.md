@@ -87,9 +87,9 @@ An administrator sees the notice `UAMS Embedded Forms requires PHP 8.2 or newer 
 
 A form's frame does not grow to fit the form, or holds only the browser's broken-page picture. The browser console may say that the frame has not responded.
 
-**Cause:** the form's page did not answer iframe-resizer. Either it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), so the frame keeps its starting height and scrolls, or the form's site does not allow this site to frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser shows nothing of the form.
+**Cause:** the form's page did not answer iframe-resizer. The usual reasons are three. The form's page does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), so the frame keeps its starting height and scrolls. The form's address redirects to another origin, so the reply is ignored and the frame behaves the same way. Or the form's site does not allow this site to frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser shows nothing of the form.
 
-**Fix:** ask the team that runs the form's site to load the child script and to allow this site to frame the form. Until then, check **Show the "Trouble with the form? Open it in a new tab." link** on the block.
+**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask the team that runs the form's site to load the child script and to allow this site to frame the form. Until then, check **Show the "Trouble with the form? Open it in a new tab." link** on the block.
 
 ## Fixed
 

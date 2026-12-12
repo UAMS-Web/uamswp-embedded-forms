@@ -21,9 +21,13 @@
 						checkOrigin: [ frame.getAttribute( 'data-origin' ) ],
 						log: false,
 						// The default turns the frame's scrolling off before the form
-						// answers, so a form that never does would be cut off. A frame
-						// sized to its form has nothing to scroll.
+						// answers, so a form that never does would be cut off. It is
+						// turned off only once the form has answered.
 						scrolling: 'omit',
+						onReady: function () {
+							frame.setAttribute( 'scrolling', 'no' );
+							frame.style.overflow = 'hidden';
+						},
 					},
 					frame
 				);
