@@ -18,6 +18,12 @@ defined('ABSPATH') || exit;
 
 final class Block
 {
+    /** The lowest starting height a block may set for its frame, in pixels. */
+    public const MIN_STARTING_HEIGHT = 200;
+
+    /** The highest starting height a block may set for its frame, in pixels. */
+    public const MAX_STARTING_HEIGHT = 5000;
+
     /** The block's name, as in block.json. */
     public const NAME = 'uamswp/embedded-form';
 
@@ -123,6 +129,10 @@ final class Block
      * view.js to show when the form does not answer. Empty when the URL is
      * missing or not from an allowed origin.
      *
+     * A `startingHeight` within bounds is the frame's height until the form
+     * answers, and the only height of one that never does. Without it the
+     * stylesheet's default applies.
+     *
      * @param  array<string, mixed>  $attributes
      * @param  string  $title  The frame's starting title.
      */
@@ -136,13 +146,17 @@ final class Block
         }
 
         $id = wp_unique_id('uamswp-embedded-form-');
+        $height = filter_var($attributes['startingHeight'] ?? null, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => self::MIN_STARTING_HEIGHT, 'max_range' => self::MAX_STARTING_HEIGHT],
+        ]);
 
         $html = sprintf(
-            '<iframe id="%1$s" class="uamswp-embedded-form__frame" src="%2$s" title="%3$s" data-uamswp-embedded-form data-origin="%4$s"></iframe>',
+            '<iframe id="%1$s" class="uamswp-embedded-form__frame" src="%2$s" title="%3$s" data-uamswp-embedded-form data-origin="%4$s"%5$s></iframe>',
             esc_attr($id),
             esc_url(Origins::embed_url($url)),
             esc_attr($title),
-            esc_attr($origin)
+            esc_attr($origin),
+            $height === false ? '' : sprintf(' style="height: %dpx;"', $height)
         );
 
         return $html.sprintf(

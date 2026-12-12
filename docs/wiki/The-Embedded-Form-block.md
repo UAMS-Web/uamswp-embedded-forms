@@ -2,8 +2,8 @@ The plugin has two blocks that share the allowed list, the frame and the fallbac
 
 | Block | For | Fields |
 | --- | --- | --- |
-| **UAMS Embedded Form (Inline)** | Basic text pages and the inside of a `UAMS Section` | Form URL, fallback link |
-| **UAMS Embedded Form (Block)** | The Marketing Landing Page template | Module heading, **Hide the Module Heading?**, description, background color, form URL, fallback link |
+| **UAMS Embedded Form (Inline)** | Basic text pages and the inside of a `UAMS Section` | Form URL, starting height, fallback link |
+| **UAMS Embedded Form (Block)** | The Marketing Landing Page template | Module heading, **Hide the Module Heading?**, description, background color, form URL, starting height, fallback link |
 
 ## In the editor
 
@@ -24,6 +24,10 @@ The plugin adds **UAMS Embedded Form (Inline)** to the blocks a `UAMS Section` m
 ## Blocks saved before 0.3.0
 
 The **UAMS Embedded Form (Inline)** block had a heading, a heading level and **Hide the Module Heading?**. A saved block keeps its form address and fallback link setting and no longer prints the heading.
+
+## The starting height
+
+**Starting height (pixels)** sets how tall the frame is before the form answers iframe-resizer. Left empty, the frame starts one screen tall. It takes a whole number from 200 to 5000; anything else is ignored and the default applies. A form that answers is sized to its own content, whatever the setting says. The setting matters most for a form that never answers, such as one on a hosted form service, because that form keeps the starting height and scrolls inside it.
 
 ## The fallback link
 

@@ -2,17 +2,17 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T20:09:06+00:00\n"
 "Project-Id-Version: UAMS Embedded Forms 0.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/UAMS-Web/uamswp-embedded-forms/issues\n"
-"X-Domain: uamswp-embedded-forms\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/uamswp-embedded-forms\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T03:13:47+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: uamswp-embedded-forms\n"
 
 #. Plugin Name of the plugin
 #: uamswp-embedded-forms.php:4
@@ -39,13 +39,13 @@ msgstr ""
 msgid "https://communications.uams.edu/web/"
 msgstr ""
 
-#: includes/Block.php:99
+#: includes/Block.php:104
 #: includes/ModuleBlock.php:33
 msgid "Embedded form"
 msgstr ""
 
-#: includes/Block.php:150
-#: assets/js/editor.js:252
+#: includes/Block.php:167
+#: assets/js/editor.js:363
 msgid "Trouble with the form? Open it in a new tab."
 msgstr ""
 
@@ -77,96 +77,104 @@ msgstr ""
 msgid "UAMS Embedded Forms requires PHP 8.2 or newer and has not loaded."
 msgstr ""
 
-#: assets/js/editor.js:62
+#: assets/js/editor.js:173
 msgid "Form URL"
 msgstr ""
 
-#: assets/js/editor.js:65
+#: assets/js/editor.js:174
 msgid "The plugin adds \"embedded\" to the address; any other query string (tracking tags and the like) is kept."
 msgstr ""
 
-#: assets/js/editor.js:75
-msgid "Show the \"Trouble with the form? Open it in a new tab.\" link"
-msgstr ""
-
-#: assets/js/editor.js:99
-msgid "Form"
-msgstr ""
-
-#: assets/js/editor.js:116
-msgid "Module Heading"
-msgstr ""
-
-#: assets/js/editor.js:118
-msgid "Even if this heading is hidden, it is necessary for accessibility."
-msgstr ""
-
-#: assets/js/editor.js:128
-msgid "Hide the Module Heading?"
-msgstr ""
-
-#: assets/js/editor.js:129
-msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
-msgstr ""
-
-#: assets/js/editor.js:140
-msgid "Description"
-msgstr ""
-
-#: assets/js/editor.js:142
-msgid "Optional description. There is a 290 character limit."
-msgstr ""
-
-#: assets/js/editor.js:153
-msgid "Background Color"
-msgstr ""
-
-#: assets/js/editor.js:157
-msgid "Auto"
-msgstr ""
-
-#: assets/js/editor.js:161
-msgid "White"
-msgstr ""
-
-#: assets/js/editor.js:165
-msgid "Gray"
+#: assets/js/editor.js:184
+msgid "Starting height (pixels)"
 msgstr ""
 
 #: assets/js/editor.js:188
+msgid "From 200 to 5000. Empty, the frame starts one screen tall. A form that answers is sized to fit whatever this says, so it matters most for a form that never answers."
+msgstr ""
+
+#: assets/js/editor.js:194
+msgid "Show the \"Trouble with the form? Open it in a new tab.\" link"
+msgstr ""
+
+#: assets/js/editor.js:218
+msgid "Form"
+msgstr ""
+
+#: assets/js/editor.js:238
+msgid "Module Heading"
+msgstr ""
+
+#: assets/js/editor.js:239
+msgid "Even if this heading is hidden, it is necessary for accessibility."
+msgstr ""
+
+#: assets/js/editor.js:245
+msgid "Hide the Module Heading?"
+msgstr ""
+
+#: assets/js/editor.js:246
+msgid "The heading is necessary for page hierarchy. But it can be hidden from all but screen readers and search engines. This is strongly not recommended in most cases, as the visible heading provides a jumping-in point for users as they scan your page."
+msgstr ""
+
+#: assets/js/editor.js:259
+msgid "Description"
+msgstr ""
+
+#: assets/js/editor.js:260
+msgid "Optional description. There is a 290 character limit."
+msgstr ""
+
+#: assets/js/editor.js:269
+msgid "Background Color"
+msgstr ""
+
+#: assets/js/editor.js:272
+msgid "Auto"
+msgstr ""
+
+#: assets/js/editor.js:276
+msgid "White"
+msgstr ""
+
+#: assets/js/editor.js:280
+msgid "Gray"
+msgstr ""
+
+#: assets/js/editor.js:299
 msgid "Module"
 msgstr ""
 
-#: assets/js/editor.js:205
+#: assets/js/editor.js:316
 msgid "Nothing shows on the page until the form has an address."
 msgstr ""
 
-#: assets/js/editor.js:210
+#: assets/js/editor.js:321
 msgid "The form shows here on the page."
 msgstr ""
 
-#: assets/js/editor.js:333
+#: assets/js/editor.js:444
 msgid "UAMS Embedded Form (Block)"
 msgstr ""
 
-#: assets/js/editor.js:334
+#: assets/js/editor.js:445
 msgid "UAMS Embedded Form (Inline)"
 msgstr ""
 
-#: assets/js/editor.js:345
+#: assets/js/editor.js:456
 msgid "Switch to preview"
 msgstr ""
 
-#: assets/js/editor.js:346
+#: assets/js/editor.js:457
 msgid "Switch to edit"
 msgstr ""
 
-#: assets/js/editor.js:367
+#: assets/js/editor.js:478
 msgid "Use a full https address for the form."
 msgstr ""
 
 #. translators: %s: the form's origin, such as https://forms.example.org
-#: assets/js/editor.js:378
+#: assets/js/editor.js:489
 #, js-format
 msgid "%s is not on the network's allowed list, so this form will not show on the page. A network administrator can add it under Network Admin > Settings > Embedded Forms."
 msgstr ""

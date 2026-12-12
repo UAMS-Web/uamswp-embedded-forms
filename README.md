@@ -22,7 +22,8 @@ There are two blocks. **UAMS Embedded Form (Inline)** is the form alone, for bas
 2. **Add a block.** Insert **UAMS Embedded Form (Inline)** or **UAMS Embedded Form (Block)** and paste the form's address.
 3. **Fill in the module (UAMS Embedded Form (Block) only).** Set the **Module Heading**, an optional **Description** (290 characters) and the **Background Color**. **Hide the Module Heading?** hides it from all but screen readers and search engines; leave it visible in most cases.
 4. **Add the fallback link if wanted.** Check **Show the "Trouble with the form? Open it in a new tab." link** to print that link under the form from the start. It is off by default; the link then shows only when the form has not answered after about ten seconds, and goes again if the form answers later.
-5. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
+5. **Set the starting height if wanted.** **Starting height (pixels)**, from 200 to 5000, is how tall the frame is before the form answers. Empty, it is one screen tall. A form that answers is sized to fit whatever this says, so it matters most for a form that never answers.
+6. **Preview.** The block toolbar's **Switch to preview** and **Switch to edit** button moves between the fields and the published layout. The preview puts a box where the form goes, so the editor never loads the form.
 
 [The Embedded Form block](https://github.com/UAMS-Web/uamswp-embedded-forms/wiki/The-Embedded-Form-block) describes the two blocks and what the plugin does with the address and the frame.
 

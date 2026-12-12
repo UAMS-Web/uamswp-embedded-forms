@@ -19,7 +19,7 @@ Measured in Chrome. A real form that refused framing showed an empty frame and i
 | Other browsers | No | Yes | A frame sized to the form by iframe-resizer | From iframe-resizer's documentation |
 | Other browsers | Yes | Yes | A frame sized by iframe-resizer | From iframe-resizer's documentation |
 
-Only the child script gives a sized frame in every browser.
+Only the child script gives a sized frame in every browser. Where a row says one screen tall, a block's [starting height](The-Embedded-Form-block.md#the-starting-height) replaces that height.
 
 Three things change the rows above:
 
