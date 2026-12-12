@@ -10,16 +10,22 @@ Measured in Chrome. A real form that refused framing showed an empty frame and i
 
 | Browser | Meta tag | Child script | What the visitor sees | How this is known |
 | --- | --- | --- | --- | --- |
-| Chrome or Edge 154 and later | No | No | A frame one screen tall that scrolls, and the link after about ten seconds | Measured in Chrome with a stand-in form |
+| Chrome or Edge 154 and later | No | No | A frame one screen tall that scrolls, and the link after about ten seconds | Measured in Chrome with a stand-in form; Edge not tried |
 | Chrome or Edge 154 and later | Yes | No | The same as the row above: the plugin does not set `frame-sizing`, so the meta tag does nothing | From the plugin's code and the browser documentation |
-| Chrome or Edge 154 and later | No | Yes | A frame sized to the form by iframe-resizer | Measured in Chrome with a stand-in form |
+| Chrome or Edge 154 and later | No | Yes | A frame sized to the form by iframe-resizer | Measured in Chrome with a stand-in form; Edge not tried |
 | Chrome or Edge 154 and later | Yes | Yes | A frame sized by iframe-resizer; the meta tag does nothing | From the plugin's code and the browser documentation |
 | Other browsers | No | No | A frame one screen tall that scrolls, and the link after about ten seconds | Not tried |
-| Other browsers | Yes | No | The meta tag is ignored; the same as the row above | From the browser documentation |
+| Other browsers | Yes | No | The meta tag is ignored; the same as the row above | The ignored tag is from the browser documentation; not tried |
 | Other browsers | No | Yes | A frame sized to the form by iframe-resizer | From iframe-resizer's documentation |
 | Other browsers | Yes | Yes | A frame sized by iframe-resizer | From iframe-resizer's documentation |
 
-Only the child script gives a sized frame in every browser. With the block's fallback link checkbox checked, the link shows from the start in every row. A form that takes more than about ten seconds to answer shows the link until it does.
+Only the child script gives a sized frame in every browser.
+
+Three things change the rows above:
+
+- **The block's fallback link checkbox.** Checked, the link shows from the start in every row and stays. Unchecked, a form that takes more than about ten seconds to answer shows the link until it does.
+- **A form address that redirects to another origin.** The answer is ignored even with the child script, so the frame is not sized and the link shows. Paste the address the form ends up at.
+- **A page where the plugin's scripts do not run** (JavaScript off or blocked). The frame stays one screen tall and no hidden link appears.
 
 ## Native frame sizing
 
@@ -29,16 +35,16 @@ Chrome and Edge 154 and later can size a frame without a script. Firefox and Saf
 - The form's page opts in with `<meta name="responsive-embedded-sizing">` in its `<head>`. The tag cannot be added after the page has loaded.
 - The browser does not watch the form for changes. After load, the form's page asks for a new size with `window.requestResize()`.
 - It works across origins, and the meta tag's `allow-origins` value limits which sites get the size.
-- A form page that has not opted in does not tell the embedding page its size.
+- A form page that has not opted in keeps a fixed size and scrolls. No published figure for that size was found.
 - The specification, CSS Box Sizing Level 4, is an exploratory working draft.
 
 Chrome presents it as a replacement for scripts that send the size with `postMessage`, and says existing sizing code can stay as a fallback for other browsers. Nothing read says what happens when both act on one frame. That is not measured, and a plugin that adds native sizing should apply only one of the two in each browser.
 
 Sources: MDN on [`Window.requestResize()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestResize) and [responsive iframe sizing](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#responsive_iframe_sizing), Chrome on [responsive iframes](https://developer.chrome.com/blog/responsive-iframes) and [Chrome 154](https://developer.chrome.com/blog/new-in-chrome-154), and the [CSS Box Sizing Level 4 draft](https://drafts.csswg.org/css-sizing-4/).
 
-## What to ask of a form's site
+## What a form's page must provide
 
-For the team that runs the form's site, in this order:
+Whoever controls the form's page (the same organization, another team or an outside vendor, and it can change over time) has to do this, in this order:
 
 1. Let this site frame the form. Nothing else has any effect until this is done.
 2. Load iframe-resizer's child script (`@iframe-resizer/child`, version 5) on the form's pages. It works in every browser.

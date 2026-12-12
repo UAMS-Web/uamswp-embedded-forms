@@ -88,17 +88,17 @@ An administrator sees the notice `UAMS Embedded Forms requires PHP 8.2 or newer 
 
 Nothing of the form shows in its frame. The browser console may say that the frame has not responded.
 
-**Cause:** the form's site does not let this site frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser refuses to show the page.
+**Cause:** usually the form's site does not let this site frame it (`Content-Security-Policy: frame-ancestors` or `X-Frame-Options`), so the browser refuses to show the page. A form site that cannot be reached looks the same.
 
-**Fix:** ask the team that runs the form's site to allow this site to frame the form. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
+**Fix:** ask whoever controls the form's page to allow this site to frame it. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
 
 ## A form's frame stays one screen tall
 
 The form shows, but its frame does not grow to fit it and scrolls instead. The browser console may say that the frame has not responded.
 
-**Cause:** the form's page did not answer iframe-resizer. Either it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), or the form's address redirects to another origin, so the reply is ignored.
+**Cause:** the form's page did not answer iframe-resizer: it does not load iframe-resizer's child script (`@iframe-resizer/child`, version 5), or the form's address redirects to another origin, so the reply is ignored. The plugin's scripts not running (JavaScript off or blocked) looks the same, and then no hidden link appears.
 
-**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask the team that runs the form's site to load the child script. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds; checking it on the block shows it from the start. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
+**Fix:** for a redirect, paste the address the form ends up at and add its origin to the allowed list. Otherwise ask whoever controls the form's page to load the child script. Until then, the **Trouble with the form? Open it in a new tab.** link shows under the frame after about ten seconds; checking it on the block shows it from the start. [What a visitor sees](What-a-visitor-sees.md) lists each combination.
 
 ## Fixed
 
