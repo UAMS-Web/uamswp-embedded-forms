@@ -50,16 +50,16 @@ it('renders the module structure with the form where the cards sit', function ()
             .'<div class="col-12"><h2 class="module-title"><span class="title">Refer</span></h2><div class="module-description"><p>About it</p></div></div>'
             .'<div class="col-12"><iframe id="uamswp-embedded-form-1" ')
         ->toContain('title="Refer"')
-        ->toEndWith('</iframe></div></div></div></section>');
+        ->toEndWith('</a></p></div></div></div></section>');
 });
 
-it('prints the fallback link only when asked', function (): void {
+it('shows the fallback link only when asked', function (): void {
     $with = ModuleBlock::render(['url' => MODULE_URL, 'showFallbackLink' => true]);
     $without = ModuleBlock::render(['url' => MODULE_URL]);
 
-    expect($with)->toContain('</iframe><p class="uamswp-embedded-form__fallback">');
+    expect($with)->toContain('class="uamswp-embedded-form__fallback"><a ');
     expect($with)->toEndWith('</p></div></div></div></section>');
-    expect($without)->not->toContain('uamswp-embedded-form__fallback');
+    expect($without)->toContain('class="uamswp-embedded-form__fallback" hidden><a ');
 });
 
 it('shows a visible heading with no hiding classes', function (): void {

@@ -3,9 +3,13 @@
  *
  * Each frame trusts messages from its own form's origin only (data-origin,
  * which the server set from the network's allowed list), never from any page.
+ *
+ * A form that has not answered after ten seconds gets its fallback link shown.
  */
 ( function () {
 	'use strict';
+
+	var ANSWER_WAIT = 10000;
 
 	function start() {
 		if ( typeof window.iframeResize !== 'function' ) {
@@ -30,6 +34,18 @@
 					loaded = true;
 				} );
 
+				// The link printed hidden, for a block that does not ask for it.
+				// A form that the browser refuses to load, or that never answers,
+				// leaves the visitor no other way to reach it.
+				var link = document.getElementById( frame.id + '-fallback' );
+				var waiting = null;
+
+				if ( link && link.hidden ) {
+					waiting = window.setTimeout( function () {
+						link.hidden = false;
+					}, ANSWER_WAIT );
+				}
+
 				window.iframeResize(
 					{
 						license: 'GPLv3',
@@ -42,6 +58,12 @@
 						onReady: function () {
 							frame.setAttribute( 'scrolling', 'no' );
 							frame.style.overflow = 'hidden';
+
+							// A late answer takes the link away again.
+							if ( waiting !== null ) {
+								window.clearTimeout( waiting );
+								link.hidden = true;
+							}
 						},
 					},
 					frame

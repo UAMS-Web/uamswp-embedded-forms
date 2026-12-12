@@ -12,7 +12,7 @@ Embeds forms from allowed sites with a block, sized to the form by iframe-resize
 
 == Description ==
 
-There are two blocks. The Embedded Form block takes a form's address and an option to show a link that opens the form in a new tab; it is for basic text pages and the inside of a UAMS Section. The UAMS Embedded Form block is a landing page module for the Marketing Landing Page template, with a module heading, an option to hide that heading on screen while screen readers still read it, a description, a background color, the form's address and the same link option. The plugin adds `embedded` to the form's address, keeps any other query string, and sizes the frame to the form with iframe-resizer.
+There are two blocks. The Embedded Form block takes a form's address and an option to show a link that opens the form in a new tab; it is for basic text pages and the inside of a UAMS Section. The UAMS Embedded Form block is a landing page module for the Marketing Landing Page template, with a module heading, an option to hide that heading on screen while screen readers still read it, a description, a background color, the form's address and the same link option. With the option off, the link still shows when a form has not answered after about ten seconds, such as when the form's site does not allow framing. The plugin adds `embedded` to the form's address, keeps any other query string, and sizes the frame to the form with iframe-resizer.
 
 A form shows only when its origin is on the allowed list under Network Admin > Settings > Embedded Forms (Settings > Embedded Forms on a single site). The form's own site loads iframe-resizer's child script and allows the embedding site.
 

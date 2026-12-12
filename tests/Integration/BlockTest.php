@@ -54,8 +54,8 @@ final class BlockTest extends IntegrationTestCase
         $without = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f"} /-->');
         $with = do_blocks('<!-- wp:uamswp/embedded-form {"url":"https://forms.example.org/f","showFallbackLink":true} /-->');
 
-        $this->assertStringNotContainsString('uamswp-embedded-form__fallback', $without);
-        $this->assertStringContainsString('uamswp-embedded-form__fallback', $with);
+        $this->assertStringContainsString('class="uamswp-embedded-form__fallback" hidden>', $without);
+        $this->assertStringContainsString('class="uamswp-embedded-form__fallback"><a ', $with);
     }
 
     public function test_a_form_from_another_origin_renders_nothing(): void
@@ -87,7 +87,7 @@ final class BlockTest extends IntegrationTestCase
         $this->assertStringContainsString('aria-label="Refer"', $html);
         $this->assertStringContainsString('<span class="title">Refer</span>', $html);
         $this->assertStringContainsString('<div class="module-description"><p>About it</p></div>', $html);
-        $this->assertStringNotContainsString('uamswp-embedded-form__fallback', $html);
+        $this->assertStringContainsString('class="uamswp-embedded-form__fallback" hidden>', $html);
         $this->assertTrue(wp_script_is(Block::VIEW_HANDLE, 'enqueued'));
     }
 
