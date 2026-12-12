@@ -10,17 +10,23 @@
 declare(strict_types=1);
 
 // iframe-resizer's default sets scrolling="no" at once, which cuts off a form that never answers.
-test('a frame keeps its scrolling until its form answers', function (): void {
+test('a frame scrolls until its form answers, and again after it moves to another page', function (): void {
     $harness = <<<'JS_WRAP'
-    const frame = { style: {}, attributes: {}, getAttribute: () => 'https://forms.example.org', setAttribute(name, value) { this.attributes[name] = value; } };
-    const seen = {};
-    global.window = { iframeResize: (options) => { seen.options = options; } };
-    global.document = { readyState: 'complete', querySelectorAll: () => [frame] };
+    const make = () => ({ style: {}, attributes: {}, listeners: {}, getAttribute: () => 'https://forms.example.org', setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute(name) { delete this.attributes[name]; }, addEventListener(name, listener) { this.listeners[name] = listener; } });
+    const frames = [make(), make()];
+    const options = [];
+    global.window = { iframeResize: (given) => { options.push(given); } };
+    global.document = { readyState: 'complete', querySelectorAll: () => frames };
     require(process.argv[1]);
-    const snapshot = () => ({ attributes: { ...frame.attributes }, style: { ...frame.style } });
-    const before = snapshot();
-    seen.options.onReady(frame);
-    console.log(JSON.stringify({ scrolling: seen.options.scrolling, before, after: snapshot() }));
+    const state = () => frames.map((frame) => [frame.attributes.scrolling ?? null, frame.style.overflow ?? null]);
+    const seen = { options: options.map((given) => given.scrolling), start: state() };
+    options[0].onReady();
+    seen.firstAnswers = state();
+    frames[0].listeners.load();
+    seen.firstLoad = state();
+    frames[0].listeners.load();
+    seen.laterLoad = state();
+    console.log(JSON.stringify(seen));
     JS_WRAP;
 
     $process = proc_open(
@@ -38,8 +44,10 @@ test('a frame keeps its scrolling until its form answers', function (): void {
 
     expect(proc_close($process))->toBe(0, $errors)
         ->and(json_decode($output, true))->toBe([
-            'scrolling' => 'omit',
-            'before' => ['attributes' => [], 'style' => []],
-            'after' => ['attributes' => ['scrolling' => 'no'], 'style' => ['overflow' => 'hidden']],
+            'options' => ['omit', 'omit'],
+            'start' => [[null, null], [null, null]],
+            'firstAnswers' => [['no', 'hidden'], [null, null]],
+            'firstLoad' => [['no', 'hidden'], [null, null]],
+            'laterLoad' => [[null, 'auto'], [null, null]],
         ]);
 });

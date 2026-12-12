@@ -15,6 +15,20 @@
 		document
 			.querySelectorAll( 'iframe[data-uamswp-embedded-form]' )
 			.forEach( function ( frame ) {
+				// A later load means the frame has moved to another page, which
+				// may never answer. The first load is left alone: a slow form
+				// can answer before it.
+				var loaded = false;
+
+				frame.addEventListener( 'load', function () {
+					if ( loaded ) {
+						frame.removeAttribute( 'scrolling' );
+						frame.style.overflow = 'auto';
+					}
+
+					loaded = true;
+				} );
+
 				window.iframeResize(
 					{
 						license: 'GPLv3',
