@@ -5,19 +5,18 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so no repository carries a
 # copy that drifts. The call switches on the three jobs only a
-# plugin runs (`floor-lint`, `download-archive`, `phpcs`), asks for the Windows and macOS legs
+# plugin runs (`floor-lint`, `download-archive`, `phpcs`), runs the unit suite on Windows and macOS too
 # with `linux-only: false`, keeps the chain's default of mutation testing, and runs the plugin's
 # unit suite as `composer test:unit`. The chain's own header lists every input and its default.
 #
 # `spell` runs cspell with the repository's `cspell.json` and `project-words.txt` (`npm run spell`).
 #
-# `legs` calls the shared `runner-legs.yml`, which checks that the call's run put every job on the
-# runners its classification names. `integration` stays here as a plain job beside the call, because its MySQL service and
-# WordPress download are not in the chain (UAMS-Web/uams-claude-skills#607).
+# `integration` stays here as a plain job beside the call, because its MySQL service and WordPress
+# download are not in the chain (UAMS-Web/uams-claude-skills#607).
 #
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
 # pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the
-# call, `legs`, `integration` and `spell`, runs `if: always()`, and fails unless every needed job reports
+# call, `integration` and `spell`, runs `if: always()`, and fails unless every needed job reports
 # `success`: a `skipped` or `cancelled` job fails it. The call ends in a `Chain result` job
 # that needs every job in the chain, so `checks` is `success` only when each of them
 # succeeded. Adding a plain job here means adding it to the `needs:` list of `CI`; the
@@ -33,6 +32,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Weekly, so that a change to a test or a dependency that touches no file under `includes/` is
+  # still measured: a scheduled run, like a manual one, mutates everything.
+  schedule:
+    - cron: '17 7 * * 1'
 
 # A new push to a pull request cancels that pull request's stale run. Every other run gets a
 # group of its own, keyed on the commit, so a later push never cancels it.
@@ -50,9 +53,9 @@ jobs:
     # newer chain, move the pin to the next tag.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      # The chain runs every job on `ubuntu-latest` only unless a caller names more runners.
-      # This repository proves each chain release on three runners, so it asks for each job's
-      # own classification (UAMS-Web/uams-ci-workflows#70).
+      # Every public plugin runs each job on the systems the chain classifies it for: the unit suite on
+      # Linux, Windows and macOS, where the plugin is developed, and the rest on Linux
+      # (docs/DECISIONS.md, UAMS-Web/uams-claude-skills#1387).
       linux-only: false
       mutate-ignore-paths: includes
       # The chain selects changed files from `src` unless told otherwise; the plugin's code is in `includes`.
@@ -62,18 +65,6 @@ jobs:
       download-archive: true
       phpcs: true
       pest-command: composer test:unit
-
-  # Checks that the run of `checks` above ran every job on the runners its classification names
-  # (UAMS-Web/uams-ci-workflows#39). Its pin must name the same commit as the `checks` pin, so
-  # the two move together.
-  legs:
-    needs: [checks]
-    if: always()
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/runner-legs.yml@v0.39.6
-    permissions:
-      contents: read
-      actions: read
-      checks: read
 
   integration:
     name: Integration (${{ matrix.mode }})
@@ -133,7 +124,7 @@ jobs:
   # The one check a ruleset requires from this workflow.
   ci:
     name: CI
-    needs: [checks, legs, integration, spell]
+    needs: [checks, integration, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

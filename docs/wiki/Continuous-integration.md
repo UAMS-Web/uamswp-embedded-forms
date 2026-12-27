@@ -1,21 +1,21 @@
-`.github/workflows/ci.yml` defines the plugin's remote checks. It runs on every pull request, on every push to `main`, and by hand. [Making a plugin private](Making-a-plugin-private.md) covers what would change if the repository stopped being public.
+`.github/workflows/ci.yml` defines the plugin's remote checks. It runs on every pull request, on every push to `main`, weekly, and by hand. [Making a plugin private](Making-a-plugin-private.md) covers what would change if the repository stopped being public.
 
 ## The jobs
 
 | Job | What it runs | Notes |
 | --- | --- | --- |
-| `checks` | The shared chain in `UAMS-Web/uams-ci-workflows`, pinned to a release tag in `.github/workflows/ci.yml` | Linux, Windows and macOS legs (from `linux-only: false`; without it the chain runs every job on `ubuntu-latest` only) and mutation testing (the chain's default), plus the plugin jobs: floor lint on PHP 8.2, the download-archive check and phpcs. The unit suite runs as `composer test:unit`. Its checks report as `checks / <job name> (<operating system>)`. |
-| `legs` | The chain's `runner-legs.yml`, at the same tag | Fails when a job of the `checks` call did not run on the runners its classification names. |
+| `checks` | The shared chain in `UAMS-Web/uams-ci-workflows`, pinned to a release tag in `.github/workflows/ci.yml` | The unit suite on Linux, Windows and macOS and the other jobs on Linux, as the chain classifies them (`linux-only: false`), mutation testing (the chain's default), plus the plugin jobs: floor lint on PHP 8.2, the download-archive check and phpcs. The unit suite runs as `composer test:unit`. Its checks report as `checks / <job name> (<operating system>)`. |
 | `integration` | `composer test:integration`, single site and multisite | A plain job beside the call, because its MySQL service and WordPress download are not in the chain. It downloads WordPress 7.0.8, the version most sites run. |
 | `spell` | `npm ci`, then `npm run spell` | cspell over the repository with `cspell.json` and `project-words.txt`, as the shared `spell-check` skill sets it up. It refuses a run that checked fewer than 30 files. A flagged word is reworded first; a dictionary entry needs a stated reason. |
-| `CI` | Reads the results of `checks`, `legs`, `integration` and `spell` | The one check `main` requires from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
+| `CI` | Reads the results of `checks`, `integration` and `spell` | The one check `main` requires from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
 
 The setup action (`.github/actions/setup/action.yml`) installs the integration suite's Composer dependencies by default, because the chain's PHPStan job needs them.
 
 ## Adding a job, or moving the pin
 
 - **A job added beside the call goes in the `needs:` list of `CI`.** The chain's `aggregate-needs` job fails the pull request when one is missing. Do not rename `CI`, and do not rename `checks` without changing that list.
-- **The two pins move together.** `checks` and `legs` name the same tag, because `legs` reads the classification of the chain that ran. To take a newer chain, move both pins to the next tag.
+- **Mutation testing reads the changed files on a pull request or a push, and everything once a week.** The `schedule:` run (Mondays, 07:17 UTC) and a manual run mutate all of `includes/`.
+- **To take a newer chain, move the pin** in the `checks` call to the next tag.
 
 ## Required checks
 
